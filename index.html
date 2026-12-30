@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serenlia · Plan de compras e inventario de 30 días, gratis para tu restaurante</title>
+<meta name="description" content="Te armamos gratis un plan de compras e inventario de 30 días para tu restaurante: días de cobertura, faltante antes del próximo pedido, merma y qué pedir primero. 17 preguntas rápidas, te llega por WhatsApp en 24–48 horas.">
+<meta property="og:title" content="Tu plan de compras e inventario de 30 días, gratis">
+<meta property="og:description" content="Para restaurantes. 17 preguntas rápidas, sin facturación. Te llega por WhatsApp en 24–48 horas.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --paper:#f3efe4; --card:#fbf9f2; --ink:#12201b; --muted:#5e6a61; --line:#d7d0bf;
+    --green:#1f5f4b; --green-2:#2c7a61; --lime:#c9ff5e; --gold:#b07a1e; --red:#a8422c; --wa:#25d366;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    --mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--green);text-underline-offset:3px}
+  img,video{max-width:100%;display:block}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 26px}
+  /* header */
+  header.top{position:sticky;top:0;z-index:20;background:rgba(243,239,228,.94);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--ink)}
+  .topin{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:14px;padding-bottom:14px}
+  .brand{font-family:var(--serif);font-size:26px;font-weight:700;text-decoration:none;color:var(--ink);letter-spacing:-.01em}
+  .brand i{font-style:normal;color:var(--green)}
+  .brand small{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);margin-left:10px;font-weight:400;vertical-align:middle}
+  .menu{display:flex;gap:22px;font-size:15px}
+  .menu a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid transparent;padding-bottom:2px}
+  .menu a:hover{border-color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--mono);font-size:13px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;padding:14px 22px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translateY(-2px);box-shadow:4px 4px 0 var(--ink)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.lime{background:var(--lime);color:var(--ink);border-color:var(--ink)}
+  .btn.wa{background:var(--wa);color:#062018;border-color:#0c5a2b}
+  .btn.sm{padding:10px 15px;font-size:12px}
+  /* hero */
+  .hero{padding-top:58px;padding-bottom:48px;display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin:0 0 16px}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,5.8vw,72px);line-height:1.01;letter-spacing:-.025em;margin:0 0 20px}
+  h1 em{font-style:italic;color:var(--green)}
+  .lede{font-size:20px;color:var(--muted);max-width:53ch;margin:0 0 26px}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+  .trust{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.02em}
+  .trust b{color:var(--ink);font-weight:600}
+  .phone{justify-self:center;width:min(340px,100%);border:10px solid var(--ink);border-radius:34px;overflow:hidden;background:#0b1411;box-shadow:12px 14px 0 rgba(18,32,27,.16)}
+  .phone video{width:100%;aspect-ratio:9/16;object-fit:cover}
+  .videocap{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);text-align:center;margin-top:12px}
+  /* strip */
+  .strip{border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:16px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .strip div{font-family:var(--mono);font-size:12px;letter-spacing:.03em;color:var(--muted);text-align:center;padding:0 8px;border-left:1px solid var(--line)}
+  .strip div:first-child{border-left:0}
+  .strip b{display:block;font-family:var(--serif);font-size:22px;color:var(--ink);letter-spacing:0;font-weight:600;margin-bottom:2px}
+  /* sections */
+  .sec{padding:70px 0;border-bottom:1.5px solid var(--ink)}
+  .sec:last-of-type{border-bottom:0}
+  .sec-head{max-width:68ch;margin-bottom:34px}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.2vw,50px);line-height:1.05;letter-spacing:-.015em;margin:0 0 12px}
+  h2 em{font-style:italic;color:var(--green)}
+  .sec-head p{font-size:18px;color:var(--muted);margin:0}
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+  /* pain */
+  .pains{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
+  .pain{background:var(--card);border:1.5px solid var(--ink);padding:22px 22px 20px}
+  .pain .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+  .pain p{font-family:var(--serif);font-size:22px;line-height:1.22;margin:8px 0 0}
+  /* plan card */
+  .paper{background:var(--card);border:1.5px solid var(--ink);box-shadow:10px 12px 0 var(--ink);padding:26px 28px 24px}
+  .paper .ph{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:4px}
+  .paper .ph .l{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em}
+  .paper .ph .r{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .blk{padding:15px 0 13px;border-bottom:1.5px solid var(--line)}
+  .blk:last-child{border-bottom:0;padding-bottom:0}
+  .blk .lab{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+  .blk .lab b{color:var(--green)}
+  .blk .val{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .blk .big{font-family:var(--serif);font-weight:700;font-size:48px;line-height:1.02;letter-spacing:-.02em}
+  .blk .big.hot{color:var(--red)}
+  .blk .side{font-size:14px;color:var(--muted);text-align:right}
+  .blk .side b{color:var(--ink)}
+  .ord{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+  .ord .it{display:flex;align-items:baseline;gap:12px;font-size:17px}
+  .ord .it .num{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--green);width:16px}
+  .ord .it .nm{font-weight:600;flex:1}
+  .ord .it .q{font-family:var(--mono);font-size:14px;font-weight:700}
+  .ord .it .q.hot{color:var(--red)}
+  .paper .foot{font-size:13px;color:var(--muted);margin-top:12px;border-top:1.5px solid var(--line);padding-top:10px}
+  .three{display:flex;flex-direction:column;gap:14px}
+  .feat{border-left:3px solid var(--green);padding:2px 0 2px 16px}
+  .feat .fn{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--green)}
+  .feat h3{font-family:var(--serif);font-size:24px;line-height:1.15;margin:4px 0 4px;font-weight:600}
+  .feat p{margin:0;font-size:15px;color:var(--muted)}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+  .step{padding:24px 22px 26px;border-left:1px solid var(--line)}
+  .step:first-child{border-left:0;padding-left:0}
+  .step .n{font-family:var(--serif);font-size:44px;line-height:1;color:var(--green);font-weight:600}
+  .step h3{font-family:var(--serif);font-size:26px;line-height:1.12;margin:10px 0 8px;font-weight:600}
+  .step p{margin:0;font-size:15px;color:var(--muted)}
+  .step p b{color:var(--ink)}
+  .center{text-align:center}
+  .btnrow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+  /* faq */
+  .faq{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+  .faq details{border-top:1.5px solid var(--ink);padding:16px 0}
+  .faq summary{font-family:var(--serif);font-size:22px;line-height:1.2;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:after{content:"+";font-family:var(--mono);font-size:22px;font-weight:400;color:var(--green)}
+  .faq details[open] summary:after{content:"–"}
+  .faq details p{margin:10px 0 0;color:var(--muted);font-size:15.5px}
+  /* final cta */
+  .final{background:var(--ink);color:var(--paper);padding:70px 0}
+  .final .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+  .final h2{color:#fff;margin-bottom:10px}
+  .final h2 em{color:var(--lime)}
+  .final p{color:#b8ccc1;font-size:18px;margin:0}
+  .final .btnrow{margin:0;justify-content:flex-end}
+  .final .btn.lime:hover{box-shadow:4px 4px 0 var(--lime)}
+  .final small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:#b8ccc1;margin-top:12px;text-align:right}
+  footer{padding:30px 0 54px;color:var(--muted);font-size:13px}
+  footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1.5px solid var(--ink);padding-top:18px;margin-top:0}
+  footer b{font-family:var(--serif);font-size:17px;color:var(--ink)}
+  @media (max-width:920px){
+    .hero{grid-template-columns:1fr;gap:30px;padding-top:40px}
+    .phone{width:min(300px,82vw)}
+    .cols2,.faq,.final .wrap{grid-template-columns:1fr}
+    .pains{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .step{border-left:0;border-top:1px solid var(--line);padding:20px 0}
+    .step:first-child{border-top:0;padding-top:22px}
+    .strip{grid-template-columns:1fr 1fr}
+    .strip div:nth-child(3){border-left:0}
+    .final .btnrow{justify-content:flex-start}
+    .final small{text-align:left}
+    .menu{display:none}
+  }
+  @media (max-width:560px){
+    .topin{gap:10px}
+    .brand small{display:none}
+    .btn.sm{padding:9px 12px;font-size:11px;letter-spacing:.02em}
+    .ctas .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="index.html">Serenlia<i>.</i><small>agentes de IA a medida</small></a>
+    <nav class="menu">
+      <a href="#que-recibis">Qué recibís</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn sm lime" href="formulario.html">Pedí tu plan gratis</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div>
+      <p class="kicker">Para restaurantes</p>
+      <h1>Tu plan de compras e inventario de <em>30 días</em>, gratis.</h1>
+      <p class="lede">Decinos cómo compra y trabaja tu restaurante. Te devolvemos un plan con tus días de cobertura, cuánto te falta antes del próximo pedido, la merma que se te va y qué pedir primero. Sin costo y sin compromiso.</p>
+      <div class="ctas">
+        <a class="btn lime" href="formulario.html">Pedí mi plan gratis →</a>
+        <a class="btn ghost" href="#que-recibis">Ver un ejemplo</a>
+      </div>
+      <div class="trust">
+        <span><b>17</b> preguntas rápidas</span>
+        <span><b>4–5</b> minutos</span>
+        <span>te llega por <b>WhatsApp</b> en <b>24–48 h</b></span>
+      </div>
+    </div>
+    <div>
+      <div class="phone">
+        <video src="video.mp4" poster="poster.jpg" controls playsinline preload="metadata" aria-label="Video: tu plan de compras e inventario de 30 días, gratis"></video>
+      </div>
+      <div class="videocap">▶ 30 segundos · mirá lo que te llega</div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="strip">
+      <div><b>14 de 17</b>preguntas para elegir una opción</div>
+      <div><b>$0</b>el plan es gratis</div>
+      <div><b>0</b>facturación ni ventas exactas</div>
+      <div><b>24–48 h</b>te lo mando por WhatsApp</div>
+    </div>
+  </div>
+
+  <section class="sec wrap" id="te-suena">
+    <div class="sec-head">
+      <p class="kicker" style="margin-bottom:10px">Si tenés un restaurante, esto te suena</p>
+      <h2>¿Comprás a ojo y todavía te falta algo <em>el viernes</em>?</h2>
+    </div>
+    <div class="pains">
+      <div class="pain"><span class="k">01 · El faltante</span><p>El viernes falta carne y se compra de emergencia, más caro, o se cambia el plato del día.</p></div>
+      <div class="pain"><span class="k">02 · La merma</span><p>Se compra para toda la semana y la verdura llega fea al jueves. Plata que termina en la basura.</p></div>
+      <div class="pain"><span class="k">03 · La duda</span><p>¿Cuánto pido y cuándo? Nadie tiene el número a mano cuando hay que hacer el pedido.</p></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="que-recibis">
+    <div class="sec-head">
+      <p class="kicker" style="margin-bottom:10px">Qué recibís</p>
+      <h2>Tu plan te dice tres cosas <em>concretas</em>.</h2>
+      <p>No es un curso ni una plantilla genérica: es un plan de 30 días armado con tus respuestas y los tiempos de tu proveedor. Y si algo no se puede saber con tus respuestas, se dice con un supuesto claro.</p>
+    </div>
+    <div class="cols2">
+      <div class="three">
+        <div class="feat">
+          <div class="fn">01 · DÍAS DE COBERTURA</div>
+          <h3>Cuánto te dura lo que ya tenés en bodega</h3>
+          <p>Para cada insumo importante: cuántos días alcanza con lo que hay hoy, comparado con lo que vendés por día.</p>
+        </div>
+        <div class="feat">
+          <div class="fn">02 · ANTES DEL PRÓXIMO PEDIDO</div>
+          <h3>Cuánto te falta y cuánto pedir</h3>
+          <p>El faltante previsto antes de que llegue el próximo pedido, con el tamaño de la compra urgente ya con margen por demora.</p>
+        </div>
+        <div class="feat">
+          <div class="fn">03 · QUÉ PEDIR PRIMERO</div>
+          <h3>El orden, la merma y tres acciones</h3>
+          <p>Qué insumos pedir primero, cuánta merma se estima y tres acciones concretas para las próximas semanas.</p>
+        </div>
+      </div>
+      <div>
+        <div class="paper">
+          <div class="ph"><span class="l">PLAN DE 30 DÍAS</span><span class="r">Ejemplo simulado</span></div>
+          <div class="blk">
+            <div class="lab"><b>01</b> · Días de cobertura</div>
+            <div class="val">
+              <div class="big">1.4 días</div>
+              <div class="side"><b>Carne de res</b><br>600 lb/semana · 120 lb en bodega</div>
+            </div>
+          </div>
+          <div class="blk">
+            <div class="lab"><b>02</b> · Lo que te falta antes del próximo pedido</div>
+            <div class="val">
+              <div class="big hot">137 lb</div>
+              <div class="side"><b>Compra urgente: 158 lb</b><br>con 3 días de reposición</div>
+            </div>
+          </div>
+          <div class="blk">
+            <div class="lab"><b>03</b> · Qué pedir primero</div>
+            <div class="ord">
+              <div class="it"><span class="num">1</span><span class="nm">Carne de res</span><span class="q hot">158 lb · urgente</span></div>
+              <div class="it"><span class="num">2</span><span class="nm">Cerdo</span><span class="q">31 lb</span></div>
+              <div class="it"><span class="num">3</span><span class="nm">Queso</span><span class="q">7 lb</span></div>
+            </div>
+            <div class="foot" style="border:0;padding:8px 0 0;margin:0">Verduras: no falta, pero se te van <b>~29 lb por merma</b>.</div>
+          </div>
+        </div>
+        <p style="font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);margin-top:18px">EJEMPLO SIMULADO DE UN RESTAURANTE · EL TUYO SALE CON TUS RESPUESTAS</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="como-funciona">
+    <div class="sec-head">
+      <p class="kicker" style="margin-bottom:10px">Cómo funciona</p>
+      <h2>Tres pasos. Vos decidís si querés el resto.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">01</div>
+        <h3>Respondé la aplicación</h3>
+        <p>17 preguntas rápidas: <b>14 son para elegir una opción</b> y 3 son cortas. 4–5 minutos. Nada de facturación ni ventas exactas.</p>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <h3>Lo armamos</h3>
+        <p>Cruzamos tus respuestas con los <b>tiempos de tu proveedor</b> y la fórmula de cobertura, faltante y merma. Lo revisa una persona antes de mandártelo.</p>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <h3>Te llega por WhatsApp</h3>
+        <p>En <b>24–48 horas</b>, listo para usar esta semana. Si te sirve, después conversamos; si no, te quedás con tu plan igual.</p>
+      </div>
+    </div>
+    <div class="btnrow">
+      <a class="btn lime" href="formulario.html">Empezar mi plan gratis →</a>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="preguntas">
+    <div class="sec-head">
+      <p class="kicker" style="margin-bottom:10px">Preguntas frecuentes</p>
+      <h2>Lo que suelen preguntar antes de pedirlo.</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>¿El plan es gratis de verdad?</summary>
+        <p>Sí. El plan de 30 días no cuesta nada y no hay compromiso. Si después te sirve, te contamos cómo se implementa; si no, te quedás con el plan.</p>
+      </details>
+      <details>
+        <summary>¿Qué me van a preguntar?</summary>
+        <p>Cómo compra hoy tu restaurante, cómo lleva el inventario, cuánto tarda tu proveedor, qué te duele más y qué decisión querrías tomar con un número. Casi todo para elegir una opción.</p>
+      </details>
+      <details>
+        <summary>¿Tengo que dar mis ventas o mi facturación?</summary>
+        <p>No. No pedimos facturación ni ventas exactas: con rangos y opciones alcanza para armar el plan.</p>
+      </details>
+      <details>
+        <summary>¿Quién arma el plan?</summary>
+        <p>Serenlia: gente y agentes trabajando juntos. Un agente prepara las cuentas con tus respuestas y una persona revisa el resultado antes de enviártelo.</p>
+      </details>
+      <details>
+        <summary>¿Sirve si mi restaurante es pequeño?</summary>
+        <p>Sí. Si tenés un menú, comprás insumos cada semana y llevás el inventario en un cuaderno, en Excel o en la cabeza, el plan te sirve igual.</p>
+      </details>
+      <details>
+        <summary>¿Y si quiero que funcione solo en mi restaurante?</summary>
+        <p>Si el plan te sirve, conversamos: te armamos un ayudante digital a la medida de tu puesto, que prepara las cuentas y avisa antes de que falte algo. Tu gente decide y aprueba.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <div>
+        <h2>Tu plan de compras e inventario de 30 días, <em>gratis</em>.</h2>
+        <p>17 preguntas rápidas. Te lo mando por WhatsApp en 24–48 horas.</p>
+      </div>
+      <div>
+        <div class="btnrow">
+          <a class="btn lime" href="formulario.html">Pedí tu plan gratis →</a>
+        </div>
+        <small>SIN COSTO · SIN COMPROMISO</small>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div><b>Serenlia.</b> · agentes de IA a medida · gente y agentes trabajando juntos.</div>
+    <div>© 2026 Serenlia · <a href="formulario.html">Pedí tu plan gratis</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
