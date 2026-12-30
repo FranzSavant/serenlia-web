@@ -54,6 +54,12 @@
   .leadin h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.6vw,46px);line-height:1.04;letter-spacing:-.02em;margin:0 0 10px}
   .leadin h1 em{font-style:italic;color:var(--green)}
   .leadin p{font-size:16.5px;color:var(--muted);margin:0;max-width:64ch}
+  .selfintro{border-left:3px solid var(--green);background:var(--card);padding:10px 14px;margin:16px 0 0;font-size:15px}
+  .selfintro summary{cursor:pointer;font-weight:600;color:var(--ink)}
+  .selfintro p{margin:8px 0 0;color:var(--muted);font-size:14.5px}
+  .selfsteps{margin:0 0 14px;padding-left:20px;color:#e7f0ea;font-size:15px;line-height:1.5}
+  .selfsteps li{margin-bottom:5px}
+  .selfsteps b{color:#fff}
   .chips3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
   .chip3{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:11px 16px;border:1.5px solid rgba(243,239,228,.45);background:transparent;color:var(--paper);cursor:pointer}
   .chip3:hover{border-color:var(--paper)}
@@ -146,6 +152,10 @@
     <div class="lk">Para restaurantes · inteligencia predictiva sin data scientist</div>
     <h1>¿Cuál de los tres agentes te conviene <em>tener hoy</em>?</h1>
     <p>Respondé 15 preguntas rápidas, una por tarjeta (3–4 minutos). Al terminar te decimos qué agente te toca —<b>Vera</b>, <b>Tino</b> o <b>Rita</b>— y te mandamos tu plan de compras e inventario de 30 días por WhatsApp, gratis. Cada agente usa un modelo que aprende de tus números: no solo te conversa, te dice <b>qué tan probable es que falte o sobre</b> y qué conviene hacer.</p>
+    <details class="selfintro">
+      <summary>¿Preferís instalarlo y probarlo vos mismo? En 8 semanas ves si le achanta →</summary>
+      <p>Instalás tu agente en tu compu con un instalador de un clic, cargás 3 a 5 insumos o platos y cada semana comparás lo que el agente dijo que iba a pasar con lo que pasó de verdad. A las 8 semanas decidís vos: si no te sirve, lo desinstalás; si te sirve, escribinos.</p>
+    </details>
   </div>
   <div class="progresswrap" id="progresswrap">
     <div class="ptop"><span><b id="pnum">1</b> de 15</span><span class="ptime" id="ptime">3–4 minutos · una pregunta por tarjeta</span></div>
@@ -220,7 +230,14 @@
         <a class="btn lime" id="doneWa" href="#" target="_blank" rel="noopener">Abrir WhatsApp con mis respuestas →</a>
       </div>
       <div id="selfPanel">
-        <p class="selflead">Está bien: <b>lo instalás vos mismo</b>. Te dejamos un <b>instalador de un clic para Windows</b>: instala OpenChamber, copia los archivos de <b id="selfAgent">tu agente</b> con sus herramientas y datos de ejemplo, y te deja la conversación lista para empezar.</p>
+        <p class="selflead">Está bien: <b>probalo vos mismo</b>. Te dejamos un <b>instalador de un clic para Windows</b>: instala OpenChamber y copia los archivos de <b id="selfAgent">tu agente</b> con sus herramientas y datos de ejemplo.</p>
+        <ol class="selfsteps">
+          <li>Instalás y cargás 3 a 5 insumos o platos (el agente te muestra el formulario en el panel).</li>
+          <li><b>Cada semana el agente anota su pronóstico antes de que pase</b>: cuánto se va a vender, cuánto va a faltar, cuánto pedir.</li>
+          <li>Cuando pasa la semana, lo comparás con lo real en el <b>tablero de aciertos</b>: qué dijo el modelo, qué dijiste vos y qué pasó.</li>
+          <li><b>A las 8 semanas vos mismo ves si le achanta.</b> Si no te sirve, lo desinstalás. Si te sirve, escribinos.</li>
+        </ol>
+        <p class="selflead">Lo único que ponés es tu tiempo (minutos por semana) y lo que consuma tu propia clave de IA (podés empezar con una gratuita). Sin implementación ni mensualidad.</p>
         <div class="cbtns">
           <a class="btn lime" id="installerLink" href="instalar/instalar.html?a=vera">Descargar instalador para Windows →</a>
           <a class="btn ghost" href="https://github.com/FranzSavant/serenlia-agentes" target="_blank" rel="noopener">Ver archivos (GitHub)</a>
