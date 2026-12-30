@@ -208,9 +208,10 @@
         <a class="btn lime" id="doneWa" href="#" target="_blank" rel="noopener">Abrir WhatsApp con mis respuestas →</a>
       </div>
       <div id="selfPanel">
-        <p class="selflead">Está bien: <b>lo instalás vos mismo</b>. Te dejamos el kit en GitHub con los archivos de <b id="selfAgent">tu agente</b>, las herramientas para calcular y los pasos en orden para conectar tu propia API (DeepSeek u otra).</p>
+        <p class="selflead">Está bien: <b>lo instalás vos mismo</b>. Te dejamos un <b>instalador de un clic para Windows</b>: instala OpenChamber, copia los archivos de <b id="selfAgent">tu agente</b> con sus herramientas y datos de ejemplo, y te deja la conversación lista para empezar.</p>
         <div class="cbtns">
-          <a class="btn lime" href="https://github.com/FranzSavant/serenlia-agentes" target="_blank" rel="noopener">Abrir el kit en GitHub →</a>
+          <a class="btn lime" id="installerLink" href="instalar/instalar.html?a=vera">Descargar instalador para Windows →</a>
+          <a class="btn ghost" href="https://github.com/FranzSavant/serenlia-agentes" target="_blank" rel="noopener">Ver archivos (GitHub)</a>
         </div>
         <p class="selflead" style="margin-top:20px">Si querés, dejá tu WhatsApp igual: te mandamos tu plan de 30 días y <b>no te contactamos para venderte nada</b>.</p>
         <form id="selfForm" novalidate>
@@ -505,6 +506,7 @@ function finish(){
   document.getElementById('hAgent').textContent = A.name;
   document.getElementById('yAgent').textContent = A.name;
   document.getElementById('selfAgent').textContent = A.name;
+  document.getElementById('installerLink').href = 'instalar/instalar.html?a=' + winner;
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -671,8 +673,8 @@ selfForm.addEventListener('submit', async (e) => {
   const A = AGENTS[winner];
   document.getElementById('doneTitle2').textContent = '¡Listo' + (nombre ? ', ' + nombre : '') + '!';
   document.getElementById('doneText2').textContent = saved
-    ? 'Recibimos tus respuestas. Te mandamos tu plan de 30 días por WhatsApp al ' + lead.whatsapp + '. El kit para instalar a ' + A.name + ' vos mismo ya está arriba en el botón de GitHub.'
-    : 'Tocá “Abrir WhatsApp con mis respuestas” y dale enviar: así nos llega tu número y te mandamos tu plan de 30 días. El kit para instalar a ' + A.name + ' vos mismo está arriba, en el botón de GitHub.';
+    ? 'Recibimos tus respuestas. Te mandamos tu plan de 30 días por WhatsApp al ' + lead.whatsapp + '. El instalador para tener a ' + A.name + ' en tu compu está arriba, en el botón de descarga.'
+    : 'Tocá “Abrir WhatsApp con mis respuestas” y dale enviar: así nos llega tu número y te mandamos tu plan de 30 días. El instalador para tener a ' + A.name + ' en tu compu está arriba, en el botón de descarga.';
   const doneWa2 = document.getElementById('doneWa2');
   doneWa2.href = waUrl;
   if (saved) doneWa2.style.display = 'none';

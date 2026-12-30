@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serenlia · Instalá tu agente en tu compu</title>
+<style>
+  :root{--paper:#f3efe4;--card:#fbf9f2;--ink:#12201b;--muted:#5e6a61;--line:#d7d0bf;--green:#1f5f4b;--lime:#c9ff5e;--wa:#25d366;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
+  a{color:var(--green);text-underline-offset:3px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1.5px solid var(--ink)}
+  .brand{font-family:var(--serif);font-size:25px;font-weight:700;text-decoration:none;color:var(--ink)}
+  .brand i{font-style:normal;color:var(--green)}
+  .back{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin:42px 0 10px}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,5.4vw,58px);line-height:1.03;letter-spacing:-.02em;margin:0 0 14px}
+  h1 em{font-style:italic;color:var(--green)}
+  .lede{font-size:18px;color:var(--muted);max-width:62ch;margin:0 0 26px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--mono);font-size:14px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;padding:17px 26px;border:1.5px solid var(--ink);background:var(--lime);color:var(--ink);font-weight:700;cursor:pointer;transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translateY(-2px);box-shadow:5px 5px 0 var(--ink)}
+  .small{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.03em;margin-top:10px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);margin:34px 0 0}
+  .st{padding:22px 20px 24px;border-left:1px solid var(--line)}
+  .st:first-child{border-left:0;padding-left:0}
+  .st .n{font-family:var(--serif);font-size:40px;line-height:1;color:var(--green);font-weight:600}
+  .st h3{font-family:var(--serif);font-size:23px;line-height:1.15;margin:8px 0 6px;font-weight:600}
+  .st p{margin:0;font-size:15px;color:var(--muted)}
+  .st p b{color:var(--ink)}
+  .sec{padding:34px 0;border-bottom:1.5px solid var(--ink)}
+  .sec:last-of-type{border-bottom:0}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.6vw,36px);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+  .sec > p{color:var(--muted);font-size:16.5px;margin:0 0 12px;max-width:66ch}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+  .card{border:1.5px solid var(--ink);background:var(--card);padding:18px 18px 18px}
+  .card .t{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.12;margin-bottom:6px}
+  .card .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:8px}
+  .card p{font-size:14.5px;color:var(--muted);margin:0 0 8px}
+  .card a{font-size:14px;word-break:break-word}
+  .warn{border-left:3px solid var(--green);background:var(--card);padding:12px 16px;font-size:15px;margin-top:16px}
+  footer{padding:26px 0 50px;color:var(--muted);font-size:13px}
+  footer .row{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1.5px solid var(--ink);padding-top:16px}
+  @media (max-width:760px){.steps,.cards{grid-template-columns:1fr}.st{border-left:0;border-top:1px solid var(--line);padding:18px 0}.st:first-child{border-top:0;padding-top:20px}.btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../">Serenlia<i>.</i></a>
+    <a class="back" href="../">← Volver al test</a>
+  </header>
+
+  <p class="kicker">Instalador para Windows</p>
+  <h1>Instalá a <em id="agname">tu agente</em> en tu compu, en 3 pasos.</h1>
+  <p class="lede">Un solo archivo. Instala OpenChamber, copia la carpeta de <b id="agname2">tu agente</b> con sus herramientas y sus datos de ejemplo, y lo deja listo para que hables con él. No necesitás saber de repositorios ni de programar.</p>
+
+  <a class="btn" id="dl" href="instalar-vera.zip" download>Descargar instalador de <span id="agname3">tu agente</span> (.zip) ↓</a>
+  <div class="small">Solo Windows 10 u 11 · pesa menos de 1 MB · no pide tarjeta</div>
+
+  <div class="steps">
+    <div class="st">
+      <div class="n">01</div>
+      <h3>Descargá y descomprimí</h3>
+      <p>Tocá el botón de arriba y <b>descomprimí el ZIP</b> (clic derecho → Extraer todo).</p>
+    </div>
+    <div class="st">
+      <div class="n">02</div>
+      <h3>Doble clic en INSTALAR.cmd</h3>
+      <p>Si Windows avisa <b>"Windows protegió tu PC"</b>: Más información → Ejecutar de todas formas. Instala OpenChamber (si no lo tenés) y crea tu carpeta en Documentos.</p>
+    </div>
+    <div class="st">
+      <div class="n">03</div>
+      <h3>Abrí OpenChamber y escribí "Hola"</h3>
+      <p>Se abre tu carpeta. En OpenChamber abrila como proyecto, creá una conversación nueva y escribí <b>"Hola"</b>: <b id="agname4">tu agente</b> te saluda y te guía para cargar tus datos.</p>
+    </div>
+  </div>
+
+  <section class="sec">
+    <h2>Lo único que falta: conectar un modelo (una sola vez)</h2>
+    <p>OpenChamber necesita una clave de API para conversar. Usá la que prefieras: se pega en OpenChamber, en <b>Configuración → Proveedores</b>, y después elegís el modelo arriba del chat. Si Serenlia te pasó un código de prueba, pegalo en el mismo lugar donde va la clave.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="k">Gratis para probar</div>
+        <div class="t">Google AI Studio</div>
+        <p>Creás una clave gratis con tu cuenta de Google, con límites diarios.</p>
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey →</a>
+      </div>
+      <div class="card">
+        <div class="k">Recomendada por Serenlia</div>
+        <div class="t">DeepSeek</div>
+        <p>Muy buena calidad y bajo costo; cargás saldo y usás solo lo que consumís.</p>
+        <a href="https://platform.deepseek.com" target="_blank" rel="noopener">platform.deepseek.com →</a>
+      </div>
+      <div class="card">
+        <div class="k">Alternativa</div>
+        <div class="t">OpenRouter</div>
+        <p>Tiene modelos gratuitos y pagos; útil si querés comparar o probar otros modelos.</p>
+        <a href="https://openrouter.ai" target="_blank" rel="noopener">openrouter.ai →</a>
+      </div>
+    </div>
+    <div class="warn"><b>¿No sabés cuál usar?</b> Si es tu primera vez, empezá por Google AI Studio (gratis). Si ya usás IA y querés mejor calidad, DeepSeek. Ante la duda, escribinos por WhatsApp y te decimos qué conviene para tu caso.</div>
+  </section>
+
+  <section class="sec">
+    <h2>Qué instala</h2>
+    <p><b>OpenChamber</b> (la aplicación para chatear con tu agente), y una carpeta en <b>Documentos → Serenlia</b> con el agente que te tocó, sus herramientas para calcular y dos planillas de ejemplo para cargar tus datos: una de inventario y una de platos. El agente solo lee tu carpeta y corre su herramienta; no toca nada afuera.</p>
+    <p>¿Sos técnico o querés ver los archivos antes? Están en <a href="https://github.com/FranzSavant/serenlia-agentes" target="_blank" rel="noopener">github.com/FranzSavant/serenlia-agentes</a>.</p>
+  </section>
+
+  <footer>
+    <div class="row">
+      <div><b>Serenlia.</b> · agentes de IA a medida · gente y agentes trabajando juntos.</div>
+      <div><a href="../">← Volver al test</a></div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  const names = { vera: 'Vera', tino: 'Tino', rita: 'Rita' };
+  const q = new URLSearchParams(location.search).get('a');
+  const a = (q && names[q]) ? q : 'vera';
+  const N = names[a];
+  document.getElementById('agname').textContent = N;
+  document.getElementById('agname2').textContent = N;
+  document.getElementById('agname3').textContent = N;
+  document.getElementById('agname4').textContent = N;
+  document.getElementById('dl').href = 'instalar-' + a + '.zip';
+  document.title = 'Serenlia · Instalá a ' + N + ' en tu compu';
+</script>
+</body>
+</html>
