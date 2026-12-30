@@ -3,391 +3,582 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Serenlia · Pedí tu plan de compras e inventario de 30 días</title>
+<title>Serenlia · Tu plan de compras e inventario de 30 días, gratis</title>
+<meta name="description" content="15 preguntas rápidas, una por tarjeta. Al terminar te decimos cuál de nuestros tres agentes te conviene tener hoy y te mandamos un plan de compras e inventario de 30 días, gratis.">
 <style>
   :root{
     --paper:#f3efe4; --card:#fbf9f2; --ink:#12201b; --muted:#5e6a61; --line:#d7d0bf;
-    --green:#1f5f4b; --gold:#b07a1e; --red:#a8422c;
+    --green:#1f5f4b; --green-2:#2c7a61; --lime:#c9ff5e; --gold:#b07a1e; --red:#a8422c; --wa:#25d366;
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
     --mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
   a{color:var(--green);text-underline-offset:3px}
-  .wrap{max-width:900px;margin:0 auto;padding:0 26px}
-  nav.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-bottom:1.5px solid var(--ink);flex-wrap:wrap}
-  .brand{font-family:var(--serif);font-size:22px}
-  .brand b{font-weight:700}
-  .brand span{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-left:10px}
-  .chips{display:flex;gap:8px;flex-wrap:wrap}
-  .chip{font-family:var(--mono);font-size:12px;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink);padding:7px 12px;border-radius:999px}
-  .chip:hover{background:var(--ink);color:var(--paper)}
-  .chip.on{background:var(--ink);color:var(--paper)}
-  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin:46px 0 12px}
-  h1{font-family:var(--serif);font-weight:600;font-size:clamp(36px,5.4vw,60px);line-height:1.03;letter-spacing:-.02em;margin:0 0 16px}
-  .lede{font-size:19px;color:var(--muted);max-width:64ch;margin:0 0 22px}
-  .meta{display:flex;gap:26px;flex-wrap:wrap;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:14px 0;margin-bottom:30px;font-family:var(--mono);font-size:12px;color:var(--muted)}
-  .meta b{color:var(--ink);font-weight:600}
-  .promise{border:1.5px solid var(--ink);background:#fff8d9;padding:14px 16px;font-size:14.5px;margin:0 0 26px}
-  .progress{display:flex;align-items:center;gap:12px;margin:0 0 30px;font-family:var(--mono);font-size:12px;color:var(--muted)}
-  .bar{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
-  .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .25s}
-  fieldset{border:0;padding:0;margin:0 0 38px}
-  legend{font-family:var(--serif);font-size:27px;font-weight:600;margin:0 0 4px;padding:0}
-  .fhint{color:var(--muted);font-size:14px;margin:0 0 16px}
-  .q{display:block;background:var(--card);border:1.5px solid var(--ink);padding:18px 18px 16px;margin-bottom:14px}
-  .qt{display:flex;gap:10px;font-weight:600;margin-bottom:10px}
-  .qt .n{font-family:var(--mono);font-weight:500;color:var(--green);flex:none;font-size:13px;padding-top:2px}
-  .qh{color:var(--muted);font-size:13.5px;margin:-4px 0 10px;padding-left:26px}
-  .opts{display:flex;flex-wrap:wrap;gap:8px;padding-left:26px}
-  .opt{position:relative;cursor:pointer}
-  .opt input{position:absolute;opacity:0;pointer-events:none}
-  .opt span{display:inline-block;font-size:14px;border:1.5px solid var(--line);background:#fff;padding:8px 13px;border-radius:999px;transition:.12s;color:var(--ink)}
-  .opt:hover span{border-color:var(--ink)}
-  .opt input:checked + span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-  .opt input:focus-visible + span{outline:2px solid var(--green);outline-offset:2px}
-  textarea,input[type=text]{width:100%;border:1px solid var(--line);background:#fff;padding:10px 11px;font:15px/1.45 var(--sans);color:var(--ink);border-radius:2px;resize:vertical;margin-top:2px}
-  textarea{min-height:54px}
-  textarea:focus,input:focus{outline:2px solid var(--green);border-color:var(--green)}
-  .short{padding-left:26px}
-  .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 40px}
-  button{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:13px 18px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
-  button.primary{background:var(--ink);color:var(--paper)}
-  button:hover{transform:translateY(-1px)}
-  .note{font-size:13px;color:var(--muted)}
-  #out{display:none;border:1.5px solid var(--ink);background:var(--card);padding:22px;margin:0 0 44px}
-  #out h2{font-family:var(--serif);font-size:28px;margin:0 0 8px}
-  #out pre{white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:12px;background:#fff;border:1px solid var(--line);padding:14px;max-height:320px;overflow:auto}
-  .ok{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:#c9ff5e;color:#12201b;padding:4px 8px;margin-bottom:10px}
-  .next{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-  .next a{display:block;text-decoration:none;color:inherit;border:1.5px solid var(--ink);padding:13px 14px;background:var(--paper);font-size:14px}
-  .next a b{display:block;font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:2px}
-  .sendrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  .sendrow a.wa, .sendrow a.ghost{display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:13px 18px;border:1.5px solid var(--ink);cursor:pointer}
-  .sendrow a.wa{background:#25d366;color:#062018;border-color:#0c5a2b;font-weight:700}
-  .sendrow a.ghost{background:var(--card);color:var(--ink)}
-  #out pre{display:none}
-  footer{padding:30px 0 60px;color:var(--muted);font-size:13px;border-top:1.5px solid var(--ink);margin-top:10px}
-  @media (max-width:640px){.next{grid-template-columns:1fr}}
+  button{font-family:inherit}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 26px;border-bottom:1.5px solid var(--ink)}
+  .brand{font-family:var(--serif);font-size:25px;font-weight:700;text-decoration:none;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+  .brand i{font-style:normal;color:var(--green)}
+  .barlabel{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right}
+  .app{max-width:820px;margin:0 auto;padding:34px 24px 80px}
+  .progresswrap{margin-bottom:26px}
+  .ptop{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+  .ptop b{color:var(--ink)}
+  .ptrack{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+  .ptrack i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s cubic-bezier(.2,.7,.2,1)}
+
+  .stage{display:grid;align-items:start;overflow:hidden;margin:0 -6px;padding:6px}
+  .qcard{grid-area:1/1;background:var(--card);border:1.5px solid var(--ink);box-shadow:9px 10px 0 var(--ink);padding:38px 40px 40px;min-height:430px;display:flex;flex-direction:column;transition:transform .42s cubic-bezier(.22,.8,.24,1),opacity .32s ease;will-change:transform,opacity}
+  .qcard.past{transform:translateX(-108%) rotate(-1.2deg);opacity:0;pointer-events:none}
+  .qcard.current{transform:translateX(0);opacity:1}
+  .qcard.future{transform:translateX(108%) rotate(1.2deg);opacity:0;pointer-events:none}
+  .qeyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+  .qtitle{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4.4vw,44px);line-height:1.08;letter-spacing:-.015em;margin:0 0 26px}
+  .opts{display:flex;flex-direction:column;gap:12px;margin-top:auto}
+  .opt{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--ink);padding:16px 18px;font-size:19px;line-height:1.25;color:var(--ink);cursor:pointer;transition:transform .14s ease,box-shadow .14s ease,background .14s,color .14s}
+  .opt:hover{transform:translateX(4px);box-shadow:4px 4px 0 var(--ink)}
+  .opt .key{font-family:var(--mono);font-size:12px;font-weight:700;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--ink);border-radius:50%;flex:none}
+  .opt.sel{background:var(--ink);color:var(--paper)}
+  .opt.sel .key{border-color:var(--lime);color:var(--lime)}
+  .backrow{display:flex;justify-content:space-between;align-items:center;margin-top:20px;min-height:30px}
+  .back{background:none;border:0;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);cursor:pointer;padding:6px 0}
+  .back:hover{color:var(--ink)}
+  .back[hidden]{display:none}
+  .hint{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em}
+
+  /* resultado */
+  .result{padding-top:8px;animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .rk{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+  .rtitle{font-family:var(--serif);font-weight:600;font-size:clamp(36px,6vw,62px);line-height:1.02;letter-spacing:-.02em;margin:0 0 24px}
+  .rtitle span{font-style:italic}
+  .agenthero{display:flex;align-items:center;gap:24px;background:var(--card);border:1.5px solid var(--ink);box-shadow:9px 10px 0 var(--ink);padding:24px 26px;margin-bottom:22px}
+  .mascot{width:150px;height:150px;flex:none;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .mascot svg{width:86%;height:86%}
+  .arole{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+  .atag{font-family:var(--serif);font-size:clamp(24px,3.4vw,32px);line-height:1.14;font-weight:600}
+  .why{font-size:18px;line-height:1.55;margin:0 0 22px}
+  .why b{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--green)}
+  .does{border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:18px 0 8px;margin-bottom:24px}
+  .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .does ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+  .does li{font-size:16px;line-height:1.35;padding-left:20px;position:relative;margin-bottom:4px}
+  .does li:before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;background:var(--green);border-radius:50%}
+  .others{margin-bottom:18px}
+  .othersrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .mini{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);padding:10px 12px;background:var(--card)}
+  .mini .mm{width:58px;height:58px;flex:none;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .mini .mm svg{width:88%;height:88%}
+  .mini b{display:block;font-family:var(--serif);font-size:19px;line-height:1.1}
+  .mini small{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .teamnote{font-size:14.5px;color:var(--muted);margin:0 0 30px}
+
+  .contact{background:var(--ink);color:var(--paper);padding:32px 34px 34px;box-shadow:9px 10px 0 var(--green)}
+  .contact h3{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.8vw,36px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px}
+  .contact p{color:#b8ccc1;font-size:16.5px;margin:0 0 20px;max-width:56ch}
+  .cbtns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--mono);font-size:13px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;padding:15px 22px;border:1.5px solid transparent;cursor:pointer;transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.lime{background:var(--lime);color:var(--ink);border-color:var(--lime);font-weight:700}
+  .btn.lime:hover{box-shadow:4px 4px 0 #fff}
+  .btn.ghost{background:transparent;color:var(--paper);border-color:rgba(243,239,228,.5)}
+  .btn.ghost:hover{border-color:var(--paper)}
+  .btn.wa{background:var(--wa);color:#062018;border-color:var(--wa);font-weight:700}
+  .btn[disabled]{opacity:.6;cursor:default;transform:none}
+  #leadForm{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  #leadForm label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#b8ccc1;display:block}
+  #leadForm input{display:block;width:100%;margin-top:7px;padding:14px 15px;font-family:var(--sans);font-size:19px;color:var(--ink);background:var(--paper);border:1.5px solid var(--paper);border-radius:0}
+  #leadForm input:focus{outline:3px solid var(--lime);outline-offset:1px}
+  #leadForm .full{grid-column:1/-1}
+  #leadForm .small{font-size:13px;color:#b8ccc1;margin:0}
+  .err{grid-column:1/-1;color:#ffb3a8;font-size:14px;margin:0;min-height:0}
+  #done{display:none}
+  #done .big{font-family:var(--serif);font-size:30px;line-height:1.15;color:#fff;margin:0 0 8px;font-weight:600}
+  #done p{color:#b8ccc1;margin:0 0 14px}
+  #nothanks{display:none;font-size:15.5px;color:#b8ccc1;margin-top:4px}
+  .resultlink{margin-top:26px;font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--muted)}
+  @media (max-width:640px){
+    .bar{padding:13px 18px}
+    .barlabel{display:none}
+    .app{padding:22px 16px 60px}
+    .qcard{padding:26px 20px 26px;min-height:400px;box-shadow:6px 7px 0 var(--ink)}
+    .opt{font-size:17px;padding:14px 14px;gap:12px}
+    .agenthero{flex-direction:column;align-items:flex-start;gap:16px;padding:20px;box-shadow:6px 7px 0 var(--ink)}
+    .mascot{width:124px;height:124px}
+    .does ul{grid-template-columns:1fr}
+    .othersrow{grid-template-columns:1fr}
+    .contact{padding:24px 20px 26px;box-shadow:6px 7px 0 var(--green)}
+    #leadForm{grid-template-columns:1fr}
+    .cbtns .btn{width:100%}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav class="top">
-    <a class="brand" href="index.html" style="text-decoration:none;color:inherit"><b>Serenlia.</b><span>plan gratis de 30 días</span></a>
-    <div class="chips">
-      <a class="chip" href="index.html">← Volver al inicio</a>
-      <a class="chip on" href="formulario.html">Aplicación</a>
-    </div>
-  </nav>
 
-  <div class="kicker">Aplicación · plan gratuito</div>
-  <h1>Tu plan de compras e inventario de 30 días, gratis</h1>
-  <p class="lede">Unas preguntas rápidas sobre cómo compra y maneja su inventario tu restaurante. La mayoría son para elegir una opción. Con tus respuestas armamos un plan de 30 días y te lo mandamos gratis por WhatsApp.</p>
-  <div class="meta">
-    <span><b>17</b> preguntas</span>
-    <span><b>14</b> de opción múltiple · <b>3</b> cortas</span>
-    <span><b>4–5</b> minutos</span>
-    <span>Recibís el plan en <b>24–48 h</b></span>
-  </div>
-  <div class="promise"><b>No te vamos a pedir facturación ni ventas exactas.</b> Solo cómo compran hoy, qué les duele y qué les gustaría decidir mejor. Con rangos y opciones alcanza para armar el plan.</div>
+<header class="bar">
+  <a class="brand" href="index.html">Serenlia<i>.</i></a>
+  <span class="barlabel">Plan de compras e inventario de 30 días · gratis</span>
+</header>
 
-  <div class="progress"><span id="pct">0/17 respondidas</span><div class="bar"><i id="barfill"></i></div></div>
-
-  <form id="f" novalidate>
-    <fieldset>
-      <legend>1 · Tu negocio</legend>
-      <p class="fhint">Para ubicar tu tipo de operación. Nada de números de hacienda.</p>
-
-      <div class="q" data-q><div class="qt"><span class="n">01</span> ¿Qué tipo de comida es?</div>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="q1" value="Comida típica"><span>Comida típica</span></label>
-          <label class="opt"><input type="radio" name="q1" value="Pupusería"><span>Pupusería</span></label>
-          <label class="opt"><input type="radio" name="q1" value="Carnes y asados"><span>Carnes y asados</span></label>
-          <label class="opt"><input type="radio" name="q1" value="Mariscos"><span>Mariscos</span></label>
-          <label class="opt"><input type="radio" name="q1" value="Comedor o cafetería"><span>Comedor o cafetería</span></label>
-          <label class="opt"><input type="radio" name="q1" value="Pizza o italiana"><span>Pizza o italiana</span></label>
-          <label class="opt"><input type="radio" name="q1" value="Comida rápida"><span>Comida rápida</span></label>
-          <label class="opt"><input type="radio" name="q1" value="Otro"><span>Otro</span></label>
-        </div>
-      </div>
-
-      <div class="q" data-q><div class="qt"><span class="n">02</span> ¿Cuántos días a la semana abren?</div>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="q2" value="5 días"><span>5 días</span></label>
-          <label class="opt"><input type="radio" name="q2" value="6 días"><span>6 días</span></label>
-          <label class="opt"><input type="radio" name="q2" value="7 días"><span>7 días</span></label>
-          <label class="opt"><input type="radio" name="q2" value="Solo fines de semana"><span>Solo fines de semana</span></label>
-        </div>
-      </div>
-
-      <div class="q" data-q><div class="qt"><span class="n">03</span> ¿Cuál es tu top 3 de platos o productos que más venden?</div>
-        <div class="short"><textarea name="q3" rows="1" placeholder="Ej.: carne asada, pollo guisado, yuca frita."></textarea></div>
-      </div>
-
-      <div class="q" data-q><div class="qt"><span class="n">04</span> En un día normal, ¿cuántos platos o pedidos venden en total? (aproximado)</div>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="q4" value="Menos de 50"><span>Menos de 50</span></label>
-          <label class="opt"><input type="radio" name="q4" value="50 a 100"><span>50 a 100</span></label>
-          <label class="opt"><input type="radio" name="q4" value="100 a 200"><span>100 a 200</span></label>
-          <label class="opt"><input type="radio" name="q4" value="200 a 400"><span>200 a 400</span></label>
-          <label class="opt"><input type="radio" name="q4" value="Más de 400"><span>Más de 400</span></label>
-        </div>
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>2 · Cómo compran hoy</legend>
-      <p class="fhint">Lo que el plan necesita saber de tus compras y tu inventario.</p>
-
-      <div class="q" data-q><div class="qt"><span class="n">05</span> ¿Cómo compran hoy los insumos?</div>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="q5" value="Proveedor fijo, pedido semanal"><span>Proveedor fijo, pedido semanal</span></label>
-          <label class="opt"><input type="radio" name="q5" value="Proveedor fijo, 2 o 3 veces por semana"><span>Proveedor fijo, 2–3 veces por semana</span></label>
-          <label class="opt"><input type="radio" name="q5" value="Supermercado o mayorista"><span>Supermercado o mayorista</span></label>
-          <label class="opt"><input type="radio" name="q5" value="Depende de lo que falte"><span>Depende de lo que falte</span></label>
-          <label class="opt"><input type="radio" name="q5" value="Otro"><span>Otro</span></label>
-        </div>
-      </div>
-
-      <div class="q" data-q><div class="qt"><span class="n">06</span> ¿Cuánto tarda tu proveedor principal desde que pedís hasta que lo tenés en bodega?</div>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="q6" value="Mismo día"><span>Mismo día</span></label>
-          <label class="opt"><input type="radio" name="q6" value="1 o 2 días"><span>1 o 2 días</span></label>
-          <label class="opt"><input type="radio" name="q6" value="3 o 4 días"><span>3 o 4 días</span></label>
-          <label class="opt"><input type="radio" name="q6" value="Más de 4 días"><span>Más de 4 días</span></label>
-          <label class="opt"><input type="radio" name="q6" value="Varía o no estoy seguro"><span>Varía o no estoy seguro</span></label>
-        </div>
-      </div>
-
-      <div class="q" data-q><div class="qt"><span class="n">07</span> ¿Cómo llevan hoy el inventario?</div>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="q7" value="Cuaderno"><span>Cuaderno</span></label>
-          <label class="opt"><input type="radio" name="q7" value="Excel u hoja de cálculo"><span>Excel u hoja de cálculo</span></label>
-          <label class="opt"><input type="radio" name="q7" value="Sistema o POS"><span>Sistema o POS</span></label>
-          <label class="opt"><input type="radio" name="q7" value="En la cabeza"><span>En la cabeza</span></label>
-          <label class="opt"><input type="radio" name="q7" value="Otro"><span>Otro</span></label>
-        </div>
-      </div>
-
-      <div class="q" data-q><div class="qt"><span class="n">08</span> ¿Cuántos insumos controlan más o menos?</div>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="q8" value="Menos de 10"><span>Menos de 10</span></label>
-          <label class="opt"><input type="radio" name="q8" value="10 a 25"><span>10 a 25</span></label>
-          <label class="opt"><input type="radio" name="q8" value="25 a 50"><span>25 a 50</span></label>
-          <label class="opt"><input type="radio" name="q8" value="Más de 50"><span>Más de 50</span></label>
-          <label class="opt"><input type="radio" name="q8" value="No sé"><span>No sé</span></label>
-        </div>
-      </div>
-
-      <div class="q" data-q><div class="qt"><span class="n">09</span> ¿Cuánta merma calculan que se les va por semana?</div>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="q9" value="Casi nada"><span>Casi nada</span></label>
-          <label class="opt"><input type="radio" name="q9" value="Poca (menos de 5%)"><span>Poca (menos de 5%)</span></label>
-          <label class="opt"><input type="radio" name="q9" value="Regular (5 a 10%)"><span>Regular (5–10%)</span></label>
-          <label class="opt"><input type="radio" name="q9" value="Bastante (más de 10%)"><span>Bastante (más de 10%)</span></label>
-          <label class="opt"><input type="radio" name="q9" value="No sé"><span>No sé</span></label>
-        </div>
-      </div>
-
-      <div class="q" data-q><div class="qt"><span class="n">10</span> Cuando falta un insumo, ¿qué hacen?</div>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="q10" value="Compra de emergencia al momento"><span>Compra de emergencia al momento</span></label>
-          <label class="opt"><input type="radio" name="q10" value="Se cambia el plato del día"><span>Se cambia el plato del día</span></label>
-          <label class="opt"><input type="radio" name="q10" value="Se pierde la venta"><span>Se pierde la venta</span></label>
-          <label class="opt"><input type="radio" name="q10" value="Se pide prestado a otro negocio"><span>Se pide prestado a otro negocio</span></label>
-          <label class="opt"><input type="radio" name="q10" value="Otro"><span>Otro</span></label>
-        </div>
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>3 · Lo que les duele y lo que quieren</legend>
-      <p class="fhint">Mientras más claro esto, más útil sale el plan.</p>
-
-      <div class="q" data-q><div class="qt"><span class="n">11</span> ¿Cuál es el problema que más les duele hoy?</div>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="q11" value="Que falte algo los días de más venta"><span>Que falte algo los días de más venta</span></label>
-          <label class="opt"><input type="radio" name="q11" value="Merma de comida"><span>Merma de comida</span></label>
-          <label class="opt"><input type="radio" name="q11" value="Plata inmovilizada en bodega"><span>Plata inmovilizada en bodega</span></label>
-          <label class="opt"><input type="radio" name="q11" value="Tiempo que se va comprando y contando"><span>Tiempo que se va comprando y contando</span></label>
-          <label class="opt"><input type="radio" name="q11" value="No saber cuánto ganan de verdad"><span>No saber cuánto ganan de verdad</span></label>
-          <label class="opt"><input type="radio" name="q11" value="Otro"><span>Otro</span></label>
-        </div>
-      </div>
-
-      <div class="q" data-q><div class="qt"><span class="n">12</span> ¿Cuándo fue la última vez que les faltó un insumo clave?</div>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="q12" value="Esta semana"><span>Esta semana</span></label>
-          <label class="opt"><input type="radio" name="q12" value="Hace 2 o 3 semanas"><span>Hace 2 o 3 semanas</span></label>
-          <label class="opt"><input type="radio" name="q12" value="Hace un mes o más"><span>Hace un mes o más</span></label>
-          <label class="opt"><input type="radio" name="q12" value="No me acuerdo"><span>No me acuerdo</span></label>
-        </div>
-      </div>
-
-      <div class="q" data-q><div class="qt"><span class="n">13</span> Si tuvieras un plan de compras e inventario, ¿qué decisión querrías poder tomar?</div>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="q13" value="Cuánto comprar de cada insumo"><span>Cuánto comprar de cada insumo</span></label>
-          <label class="opt"><input type="radio" name="q13" value="Qué comprar cada semana"><span>Qué comprar cada semana</span></label>
-          <label class="opt"><input type="radio" name="q13" value="Cuándo pedir para no quedarse corto"><span>Cuándo pedir para no quedarse corto</span></label>
-          <label class="opt"><input type="radio" name="q13" value="Cuánto producir cada día"><span>Cuánto producir cada día</span></label>
-          <label class="opt"><input type="radio" name="q13" value="Cómo bajar la merma"><span>Cómo bajar la merma</span></label>
-          <label class="opt"><input type="radio" name="q13" value="Otra"><span>Otra</span></label>
-        </div>
-      </div>
-
-      <div class="q" data-q><div class="qt"><span class="n">14</span> ¿Qué haría que el plan te sirva de verdad?</div>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="q14" value="Que no me quite tiempo"><span>Que no me quite tiempo</span></label>
-          <label class="opt"><input type="radio" name="q14" value="Que lo entienda cualquiera de mi equipo"><span>Que lo entienda cualquiera de mi equipo</span></label>
-          <label class="opt"><input type="radio" name="q14" value="Que me diga números claros"><span>Que me diga números claros</span></label>
-          <label class="opt"><input type="radio" name="q14" value="Que se adapte a lo que ya uso"><span>Que se adapte a lo que ya uso</span></label>
-          <label class="opt"><input type="radio" name="q14" value="Otro"><span>Otro</span></label>
-        </div>
-      </div>
-
-      <div class="q" data-q><div class="qt"><span class="n">15</span> ¿Quién usaría el plan y quién aprueba las compras?</div>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="q15" value="Yo solo (dueño)"><span>Yo solo (dueño)</span></label>
-          <label class="opt"><input type="radio" name="q15" value="Encargado de compras"><span>Encargado de compras</span></label>
-          <label class="opt"><input type="radio" name="q15" value="Encargado general o chef"><span>Encargado general o chef</span></label>
-          <label class="opt"><input type="radio" name="q15" value="Varias personas"><span>Varias personas</span></label>
-        </div>
-      </div>
-
-      <div class="q" data-q><div class="qt"><span class="n">16</span> ¿Algo más que quieras que sepamos para armar tu plan? (opcional)</div>
-        <div class="short"><textarea name="q16" rows="2" placeholder="Ej.: en diciembre suben las ventas y el proveedor de res se atrasa más."></textarea></div>
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>4 · Último paso</legend>
-      <p class="fhint">Para mandarte el plan. Como en el plan de Haynes: el contacto va al final.</p>
-
-      <div class="q" data-q><div class="qt"><span class="n">17</span> Tu nombre, WhatsApp y correo.</div>
-        <div class="short"><textarea name="q17" rows="2" placeholder="Ej.: Marta Gómez · 7000-0000 · marta@correo.com"></textarea></div>
-      </div>
-    </fieldset>
-
-    <div class="actions">
-      <button type="button" id="clear">Limpiar</button>
-      <button type="submit" class="primary">Recibir mi plan por WhatsApp</button>
-    </div>
-    <p class="note">Al enviar, revisamos que esté todo respondido. Tus respuestas se convierten en un mensaje de WhatsApp que enviás desde tu propio teléfono; no se guardan en esta página.</p>
-  </form>
-
-  <div id="out" aria-live="polite">
-    <span class="ok" id="oktag">Aplicación lista</span>
-    <h2 id="outtitle">¡Listo! Tus respuestas están armadas.</h2>
-    <p class="small" id="leadline"></p>
-    <div class="sendrow" id="sendrow">
-      <a class="wa" id="waSend" href="#" target="_blank" rel="noopener">Abrir WhatsApp con mis respuestas →</a>
-      <a class="ghost" id="copyBtn" href="#" role="button">Copiar respuestas</a>
-    </div>
-    <pre id="json"></pre>
-    <p class="note" id="outnote">Se abre tu WhatsApp con el mensaje ya escrito: solo tenés que darle enviar. Si preferís, copiá el texto y pegalo en el chat de Serenlia.</p>
+<main class="app" id="app">
+  <div class="progresswrap" id="progresswrap">
+    <div class="ptop"><span><b id="pnum">1</b> de 15</span><span class="ptime" id="ptime">3–4 minutos · una pregunta por tarjeta</span></div>
+    <div class="ptrack"><i id="pfill"></i></div>
   </div>
 
-  <footer>Serenlia · agentes de IA a medida · gente y agentes trabajando juntos · <a href="index.html">Volver al inicio</a></footer>
-</div>
+  <div class="stage" id="stage"></div>
+
+  <div class="backrow">
+    <button class="back" id="backBtn" type="button" hidden>← Anterior</button>
+    <span class="hint" id="hint">Tocá una opción para seguir</span>
+  </div>
+
+  <section class="result" id="result" hidden>
+    <div class="rk">Resultado · según tus 15 respuestas</div>
+    <h2 class="rtitle">Tu agente de entrada es <span id="rname">…</span></h2>
+
+    <div class="agenthero">
+      <div class="mascot" id="rMascot"></div>
+      <div>
+        <div class="arole" id="rRole"></div>
+        <div class="atag" id="rTag"></div>
+      </div>
+    </div>
+
+    <p class="why"><b>Por qué te toca</b><span id="rWhy"></span></p>
+
+    <div class="does">
+      <div class="k">Qué hace por tu restaurante</div>
+      <ul id="rDoes"></ul>
+    </div>
+
+    <div class="others">
+      <div class="k">Los otros dos se pueden sumar después</div>
+      <div class="othersrow" id="rOthers"></div>
+    </div>
+    <p class="teamnote">Trabaja junto a tu gente: el agente calcula y prepara; tu encargado decide y aprueba. No reemplaza a nadie.</p>
+
+    <div class="contact" id="contact">
+      <h3>¿Querés que te contactemos para ofrecerte un diagnóstico a medida?</h3>
+      <p>Te escribo por WhatsApp para ver cómo se aplica <b id="cAgent">tu agente</b> en tu restaurante y qué te conviene primero. Sin costo y sin compromiso.</p>
+      <div class="cbtns" id="cbtns">
+        <button class="btn lime" id="yesBtn" type="button">Sí, quiero que me contacten</button>
+        <button class="btn ghost" id="noBtn" type="button">Todavía no</button>
+      </div>
+      <form id="leadForm" hidden novalidate>
+        <label>Tu WhatsApp<span><input id="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej.: 7123 4567" maxlength="20"></span></label>
+        <label>Tu nombre (opcional)<span><input id="nm" type="text" autocomplete="given-name" placeholder="Ej.: Marta"></span></label>
+        <p class="err" id="waErr" role="alert"></p>
+        <div class="full">
+          <button class="btn wa" id="sendBtn" type="submit">Enviar y que me contacten →</button>
+        </div>
+        <p class="small full">Usamos tu número y tus respuestas solo para contactarte sobre tu plan.</p>
+      </form>
+      <div id="done" aria-live="polite">
+        <p class="big" id="doneTitle">¡Listo!</p>
+        <p id="doneText"></p>
+        <a class="btn lime" id="doneWa" href="#" target="_blank" rel="noopener">Abrir WhatsApp con mis respuestas →</a>
+      </div>
+      <div id="nothanks">Está bien. Tu agente sugerido queda acá arriba; si cambiás de idea, escribinos por WhatsApp o volvé cuando quieras.</div>
+    </div>
+
+    <p class="resultlink"><a href="index.html">← Volver al inicio</a> · <a href="#" id="again">Volver a contestar</a></p>
+  </section>
+</main>
 
 <script>
-  // Número de WhatsApp de Serenlia (formato internacional sin +, ej. "50371234567").
-  // Vacío = se abre WhatsApp con el mensaje escrito para elegir el chat.
-  const SERENLIA_WHATSAPP = "";
+/* ============================================================
+   CONFIGURACIÓN DE ENVÍO (una línea cada uno)
+   SERENLIA_WHATSAPP: número internacional sin + (ej. "50371234567").
+   LEAD_ENDPOINT: webhook/API que guarda el lead como JSON (POST).
+                  Si está vacío, el envío abre WhatsApp con el lead escrito.
+   ============================================================ */
+const SERENLIA_WHATSAPP = "";
+const LEAD_ENDPOINT = "";
 
-  const form = document.getElementById('f');
-  const blocks = [...form.querySelectorAll('[data-q]')];
-  const pct = document.getElementById('pct');
-  const barfill = document.getElementById('barfill');
-  const out = document.getElementById('out');
+/* ---------- Los tres agentes de entrada ---------- */
+const MASCOTS = {
+  vera: `<svg viewBox="0 0 200 200" aria-hidden="true">
+    <path d="M40 62 L54 20 L82 46 Z" fill="#1f5f4b"/><path d="M160 62 L146 20 L118 46 Z" fill="#1f5f4b"/>
+    <circle cx="100" cy="110" r="76" fill="#1f5f4b"/>
+    <circle cx="74" cy="102" r="29" fill="#f3efe4"/><circle cx="126" cy="102" r="29" fill="#f3efe4"/>
+    <circle cx="74" cy="102" r="12" fill="#12201b"/><circle cx="126" cy="102" r="12" fill="#12201b"/>
+    <circle cx="78" cy="97" r="4" fill="#fff"/><circle cx="130" cy="97" r="4" fill="#fff"/>
+    <circle cx="74" cy="102" r="33" fill="none" stroke="#c9ff5e" stroke-width="5"/><circle cx="126" cy="102" r="33" fill="none" stroke="#c9ff5e" stroke-width="5"/>
+    <path d="M88 97 Q100 86 112 97" stroke="#c9ff5e" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M100 116 L88 138 L112 138 Z" fill="#f2c94c"/>
+  </svg>`,
+  tino: `<svg viewBox="0 0 200 200" aria-hidden="true">
+    <path d="M38 76 L46 22 L86 52 Z" fill="#c96a22"/><path d="M162 76 L154 22 L114 52 Z" fill="#c96a22"/>
+    <path d="M44 84 Q64 34 100 34 Q136 34 156 84 Q172 128 144 164 Q122 188 100 188 Q78 188 56 164 Q28 128 44 84 Z" fill="#e07b2b"/>
+    <path d="M62 122 Q100 148 138 122 Q130 168 100 186 Q70 168 62 122 Z" fill="#fbf9f2"/>
+    <circle cx="77" cy="104" r="10" fill="#12201b"/><circle cx="123" cy="104" r="10" fill="#12201b"/>
+    <circle cx="80" cy="100" r="3.5" fill="#fff"/><circle cx="126" cy="100" r="3.5" fill="#fff"/>
+    <ellipse cx="100" cy="143" rx="11" ry="8" fill="#12201b"/>
+    <path d="M90 160 Q100 168 110 160" stroke="#12201b" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  </svg>`,
+  rita: `<svg viewBox="0 0 200 200" aria-hidden="true">
+    <path d="M28 150 Q22 186 46 186 Q62 186 64 160 Q72 190 96 190 Q112 190 112 164 Q120 190 144 188 Q164 186 162 162 Q178 180 176 150 Z" fill="#d94f45"/>
+    <ellipse cx="100" cy="116" rx="78" ry="66" fill="#e0574f"/>
+    <path d="M62 66 Q56 34 82 40 Q92 16 112 34 Q136 20 134 50 Q152 56 144 72 Z" fill="#f3efe4" stroke="#12201b" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="62" y="64" width="82" height="16" rx="7" fill="#f3efe4" stroke="#12201b" stroke-width="4"/>
+    <circle cx="72" cy="120" r="20" fill="#fff"/><circle cx="128" cy="120" r="20" fill="#fff"/>
+    <circle cx="74" cy="122" r="9" fill="#12201b"/><circle cx="130" cy="122" r="9" fill="#12201b"/>
+    <circle cx="77" cy="119" r="3" fill="#fff"/><circle cx="133" cy="119" r="3" fill="#fff"/>
+    <path d="M88 150 Q100 160 112 150" stroke="#12201b" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="54" cy="142" r="8" fill="#ffb3a8" opacity=".85"/><circle cx="146" cy="142" r="8" fill="#ffb3a8" opacity=".85"/>
+  </svg>`
+};
 
-  const LABELS = [
-    'Tipo de comida', 'Días que abren', 'Top 3 de platos o productos',
-    'Pedidos en un día normal', 'Cómo compran hoy los insumos', 'Tiempo del proveedor principal',
-    'Cómo llevan hoy el inventario', 'Cuántos insumos controlan', 'Merma semanal estimada',
-    'Qué hacen cuando falta un insumo', 'Problema que más les duele', 'Último faltante de un insumo clave',
-    'Decisión que querrían poder tomar', 'Qué haría que el plan sirva de verdad', 'Quién usa el plan y quién aprueba',
-    'Algo más que quieran contar', 'Nombre, WhatsApp y correo'
-  ];
-
-  function blockAnswered(b){
-    const radios = [...b.querySelectorAll('input[type=radio]')];
-    if (radios.length) return radios.some(r => r.checked);
-    const t = b.querySelector('textarea, input[type=text]');
-    return t && t.value.trim().length > 0;
+const AGENTS = {
+  tino: {
+    name: "Tino", role: "Compras", color: "#b0561e",
+    kicker: "TINO · TU AGENTE DE COMPRAS",
+    tag: "El que te dice qué pedir, cuánto y antes de que falte.",
+    does: [
+      "Cuánto te falta antes del próximo pedido.",
+      "El pedido de la semana armado, con cantidades.",
+      "Aviso temprano si tu proveedor se atrasa.",
+      "Borrador de pedido: tu encargado revisa y aprueba."
+    ]
+  },
+  vera: {
+    name: "Vera", role: "Inventario", color: "#1f5f4b",
+    kicker: "VERA · TU AGENTE DE INVENTARIO",
+    tag: "La que sabe cuánto tenés y cuánto te dura.",
+    does: [
+      "Cuántos días de cobertura tenés de cada insumo.",
+      "Qué se va a echar a perder antes de que pase.",
+      "Cuánto pedir para no comprar de más.",
+      "Un reporte diario con alertas de bodega."
+    ]
+  },
+  rita: {
+    name: "Rita", role: "Producción", color: "#a8422c",
+    kicker: "RITA · TU AGENTE DE PRODUCCIÓN",
+    tag: "La que organiza cuánto preparar cada día.",
+    does: [
+      "Cuánto preparar cada día según lo que vendés.",
+      "Plan semanal con lo que ya hay en bodega.",
+      "Aviso si un plato se va a acabar antes de tiempo.",
+      "Ajuste por días de más venta."
+    ]
   }
-  function refresh(){
-    const done = blocks.filter(blockAnswered).length;
-    pct.textContent = done + '/' + blocks.length + ' respondidas';
-    barfill.style.width = (done / blocks.length * 100) + '%';
-  }
-  form.addEventListener('input', refresh);
+};
 
-  document.getElementById('clear').addEventListener('click', () => {
-    form.querySelectorAll('input[type=radio]').forEach(r => r.checked = false);
-    form.querySelectorAll('textarea, input[type=text]').forEach(t => t.value = '');
-    refresh();
-    out.style.display = 'none';
+/* ---------- Las 15 preguntas (todas para elegir una opción) ---------- */
+const QS = [
+  { cat: "Tu restaurante", q: "¿Qué tipo de comida es tu restaurante?", opts: [
+    ["Comida típica", {}], ["Pupusería", {}], ["Carnes y asados", {}], ["Mariscos, pizza, rápida u otro", {}]
+  ]},
+  { cat: "Tu restaurante", q: "¿Cuántos días a la semana abren?", opts: [
+    ["5 días", {}], ["6 días", {}], ["7 días", {rita: 1}]
+  ]},
+  { cat: "Tu restaurante", q: "En un día normal, ¿cuántos pedidos o platos venden?", opts: [
+    ["Menos de 50", {}], ["50 a 100", {}], ["100 a 200", {rita: 1}], ["Más de 200", {tino: 1, rita: 1}]
+  ]},
+  { cat: "Cómo compran hoy", q: "¿Cómo compran hoy los insumos?", opts: [
+    ["Proveedor fijo, pedido semanal", {tino: 1}], ["Proveedor fijo, 2 o 3 veces por semana", {}], ["Supermercado o mayorista", {tino: 1}], ["Depende de lo que falte", {tino: 2, vera: 1}]
+  ]},
+  { cat: "Cómo compran hoy", q: "¿Cuánto tarda tu proveedor principal desde que pedís?", opts: [
+    ["Mismo día", {}], ["1 o 2 días", {tino: 1}], ["3 o 4 días", {tino: 2}], ["Más de 4 días o varía", {tino: 3}]
+  ]},
+  { cat: "Cómo compran hoy", q: "¿Cómo llevan hoy el inventario?", opts: [
+    ["Cuaderno", {vera: 1}], ["Excel u hoja de cálculo", {}], ["Sistema o POS", {tino: 1}], ["En la cabeza", {vera: 2}]
+  ]},
+  { cat: "Cómo compran hoy", q: "Cuando falta un insumo, ¿qué hacen?", opts: [
+    ["Compra de emergencia al momento", {tino: 2}], ["Se cambia el plato del día", {tino: 1, rita: 1}], ["Se pierde la venta", {tino: 2}]
+  ]},
+  { cat: "Lo que les duele", q: "¿Cuánta merma calculan que se les va por semana?", opts: [
+    ["Casi nada", {}], ["Poca (menos de 5%)", {vera: 1}], ["Regular (5–10%)", {vera: 2}], ["Bastante (más de 10%)", {vera: 3}]
+  ]},
+  { cat: "Lo que les duele", q: "¿Cuándo fue la última vez que les faltó un insumo clave?", opts: [
+    ["Esta semana", {tino: 2}], ["Hace 2 o 3 semanas", {tino: 1}], ["Hace un mes o más", {}], ["No me acuerdo", {}]
+  ]},
+  { cat: "Lo que les duele", q: "¿Cuál es el problema que más les duele hoy?", opts: [
+    ["Que falte algo los días de más venta", {tino: 3}], ["Merma de comida", {vera: 3}], ["No saber cuánto preparar cada día", {rita: 3}], ["Plata inmovilizada en bodega", {vera: 3}]
+  ]},
+  { cat: "Lo que quieren", q: "Si tuvieras un número que hoy no tenés, ¿qué decisión querrías poder tomar?", opts: [
+    ["Cuánto comprar de cada insumo", {tino: 3}], ["Cuándo pedir para no quedarse corto", {tino: 2}], ["Cuánto producir cada día", {rita: 3}], ["Cómo bajar la merma", {vera: 3}]
+  ]},
+  { cat: "Lo que quieren", q: "¿Qué haría que el plan te sirva de verdad?", opts: [
+    ["Que no me quite tiempo", {}], ["Que me diga números claros", {}], ["Que lo entienda cualquiera de mi equipo", {}], ["Que se adapte a lo que ya uso", {}]
+  ]},
+  { cat: "Lo que quieren", q: "¿Quién usaría el plan y quién aprueba las compras?", opts: [
+    ["Yo solo (dueño)", {}], ["Encargado de compras", {tino: 1}], ["Encargado general o chef", {rita: 2}], ["Varias personas", {}]
+  ]},
+  { cat: "Lo que quieren", q: "¿Cuántos insumos controlan más o menos?", opts: [
+    ["Menos de 10", {}], ["10 a 25", {}], ["25 a 50", {vera: 1}], ["Más de 50", {vera: 1}]
+  ]},
+  { cat: "El último", q: "Si pudieras pedir un solo cambio hoy, ¿cuál sería?", opts: [
+    ["Que me arme el pedido de la semana", {tino: 3}], ["Que me avise qué se va a echar a perder", {vera: 3}], ["Que me diga cuánto preparar cada día", {rita: 3}]
+  ]}
+];
+
+const stage = document.getElementById('stage');
+const pnum = document.getElementById('pnum');
+const pfill = document.getElementById('pfill');
+const backBtn = document.getElementById('backBtn');
+const hint = document.getElementById('hint');
+const progresswrap = document.getElementById('progresswrap');
+const resultEl = document.getElementById('result');
+
+const answers = new Array(QS.length).fill(null); // índice de la opción elegida
+let cur = 0;
+let locked = false;
+let winner = 'tino';
+
+/* construir tarjetas */
+QS.forEach((item, qi) => {
+  const card = document.createElement('div');
+  card.className = 'qcard future';
+  card.dataset.i = qi;
+  const keys = 'ABCD';
+  card.innerHTML = `<div class="qeyebrow">${item.cat}</div>
+    <h2 class="qtitle">${item.q}</h2>
+    <div class="opts">${item.opts.map((o, oi) =>
+      `<button type="button" class="opt" data-q="${qi}" data-o="${oi}"><span class="key">${keys[oi]}</span><span>${o[0]}</span></button>`
+    ).join('')}</div>`;
+  stage.appendChild(card);
+});
+const cards = [...stage.querySelectorAll('.qcard')];
+
+function paint(animate = true){
+  cards.forEach((c, i) => {
+    c.classList.remove('past', 'current', 'future');
+    if (i < cur) c.classList.add('past');
+    else if (i === cur) c.classList.add('current');
+    else c.classList.add('future');
+    if (!animate){ c.style.transition = 'none'; requestAnimationFrame(() => { c.style.transition = ''; }); }
   });
+  pnum.textContent = String(cur + 1);
+  pfill.style.width = ((cur) / QS.length * 100) + '%';
+  backBtn.hidden = cur === 0;
+  hint.textContent = 'Tocá una opción para seguir';
+  // marcar la opción ya elegida si se volvió atrás
+  cards[cur].querySelectorAll('.opt').forEach(b => {
+    b.classList.toggle('sel', answers[cur] !== null && parseInt(b.dataset.o, 10) === answers[cur]);
+  });
+}
 
-  function buildMessage(data){
-    const lines = ['Hola Serenlia, quiero mi plan de compras e inventario de 30 días.', ''];
-    blocks.forEach((b, idx) => {
-      const key = 'q' + (idx + 1);
-      lines.push((idx + 1) + '. ' + (LABELS[idx] || key) + ': ' + (data[key] || '—'));
-    });
-    return lines.join('\n');
-  }
+function go(i){
+  cur = Math.max(0, Math.min(QS.length - 1, i));
+  paint();
+}
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const data = {};
-    blocks.forEach((b, idx) => {
-      const radios = [...b.querySelectorAll('input[type=radio]')];
-      const key = 'q' + (idx + 1);
-      if (radios.length) {
-        data[key] = (radios.find(r => r.checked) || {}).value || '';
-      } else {
-        const t = b.querySelector('textarea, input[type=text]');
-        data[key] = t ? t.value.trim() : '';
-      }
-    });
-    const missing = blocks.filter(b => !blockAnswered(b)).length;
-    const sendrow = document.getElementById('sendrow');
-    const json = document.getElementById('json');
-    const outtitle = document.getElementById('outtitle');
-    const tag = document.getElementById('oktag');
-    if (missing) {
-      tag.textContent = 'Falta completar';
-      outtitle.textContent = 'Todavía faltan ' + missing + ' respuestas.';
-      document.getElementById('leadline').textContent = 'Completá las preguntas marcadas y volvé a tocar “Recibir mi plan por WhatsApp”.';
-      sendrow.style.display = 'none';
-      json.style.display = 'none';
-    } else {
-      const msg = buildMessage(data);
-      tag.textContent = 'Aplicación lista';
-      outtitle.textContent = '¡Listo! Tus respuestas están armadas.';
-      document.getElementById('leadline').textContent = 'Revisá que esté todo bien y tocá “Abrir WhatsApp con mis respuestas”. El mensaje ya va escrito.';
-      sendrow.style.display = 'flex';
-      json.style.display = 'block';
-      json.textContent = msg;
-      const url = SERENLIA_WHATSAPP
-        ? 'https://wa.me/' + SERENLIA_WHATSAPP + '?text=' + encodeURIComponent(msg)
-        : 'https://api.whatsapp.com/send?text=' + encodeURIComponent(msg);
-      document.getElementById('waSend').href = url;
-      document.getElementById('copyBtn').onclick = (ev) => {
-        ev.preventDefault();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(msg).then(() => { ev.target.textContent = '¡Copiado!'; setTimeout(() => { ev.target.textContent = 'Copiar respuestas'; }, 1800); });
-        }
-      };
+stage.addEventListener('click', (e) => {
+  const b = e.target.closest('.opt');
+  if (!b || locked) return;
+  const qi = parseInt(b.dataset.q, 10), oi = parseInt(b.dataset.o, 10);
+  if (qi !== cur) return;
+  answers[qi] = oi;
+  cards[qi].querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x === b));
+  pfill.style.width = ((qi + 1) / QS.length * 100) + '%';
+  locked = true;
+  setTimeout(() => {
+    locked = false;
+    if (qi === QS.length - 1) finish();
+    else go(qi + 1);
+  }, 190);
+});
+
+backBtn.addEventListener('click', () => { if (!locked) go(cur - 1); });
+
+document.addEventListener('keydown', (e) => {
+  if (resultEl.hidden === false) return;
+  if (/^[1-4]$/.test(e.key)) {
+    const b = cards[cur].querySelectorAll('.opt')[parseInt(e.key, 10) - 1];
+    if (b) b.click();
+  } else if (e.key === 'Backspace' && cur > 0) { e.preventDefault(); go(cur - 1); }
+});
+
+/* ---------- resultado ---------- */
+function computeWinner(){
+  const score = { tino: 0, vera: 0, rita: 0 };
+  const names = ['tino', 'vera', 'rita'];
+  answers.forEach((oi, qi) => {
+    if (oi === null) return;
+    const s = QS[qi].opts[oi][1] || {};
+    names.forEach(n => { score[n] += (s[n] || 0); });
+  });
+  const pref15 = Object.keys(QS[14].opts[answers[14]][1] || {})[0];
+  const pref10 = Object.keys(QS[9].opts[answers[9]][1] || {})[0];
+  const order = ['tino', 'vera', 'rita'].sort((a, b) =>
+    (score[b] - score[a]) ||
+    ((b === pref15) - (a === pref15)) ||
+    ((b === pref10) - (a === pref10))
+  );
+  return { agent: order[0], score };
+}
+
+function reasonFor(agent, painLabel){
+  const byPain = {
+    tino: {
+      "Que falte algo los días de más venta": "lo que más te duele es que falte algo los días de más venta. Tino mira cuántos días te dura cada insumo y te deja el pedido listo antes de que falte, para que tu encargado lo revise y apruebe.",
+      _: "por cómo compran y los tiempos de tu proveedor, lo primero que conviene ordenar es el pedido: cuánto y cuándo."
+    },
+    vera: {
+      "Merma de comida": "lo que más te duele es la merma. Vera vigila la bodega: cuántos días te dura cada insumo, qué se va a echar a perder y cuánto pedir para no comprar de más.",
+      "Plata inmovilizada en bodega": "lo que más te duele es la plata inmovilizada en bodega. Vera te dice cuántos días te dura lo que ya tenés y cuánto pedir para dejar de comprar de más.",
+      _: "con los números de tu bodega, lo primero que conviene ordenar es el inventario: cuánto te dura y qué se va a echar a perder."
+    },
+    rita: {
+      "No saber cuánto preparar cada día": "lo que más te duele es no saber cuánto preparar cada día. Rita arma el plan de producción con lo que vendés y lo que hay en bodega, para que no sobre ni falte.",
+      _: "con tu volumen de ventas y lo que hay en bodega, lo primero que conviene ordenar es la producción: cuánto preparar cada día."
     }
-    out.style.display = 'block';
-    out.scrollIntoView({behavior:'smooth', block:'start'});
-  });
-  refresh();
+  };
+  const m = byPain[agent] || {};
+  return m[painLabel] || m._;
+}
+
+function finish(){
+  progresswrap.style.display = 'none';
+  document.querySelector('.backrow').style.display = 'none';
+  stage.style.display = 'none';
+  resultEl.hidden = false;
+
+  const res = computeWinner();
+  winner = res.agent;
+  const A = AGENTS[winner];
+  const painLabel = QS[9].opts[answers[9]][0];
+
+  document.getElementById('rname').textContent = A.name + '.';
+  document.getElementById('rname').style.color = A.color;
+  document.getElementById('rMascot').innerHTML = MASCOTS[winner];
+  document.getElementById('rRole').textContent = A.kicker;
+  document.getElementById('rRole').style.color = A.color;
+  document.getElementById('rTag').textContent = A.tag;
+  document.getElementById('rWhy').textContent = 'Porque ' + reasonFor(winner, painLabel);
+  document.getElementById('rDoes').innerHTML = A.does.map(d => `<li>${d}</li>`).join('');
+  document.getElementById('rOthers').innerHTML = ['tino', 'vera', 'rita'].filter(k => k !== winner).map(k => {
+    const B = AGENTS[k];
+    return `<div class="mini"><div class="mm">${MASCOTS[k]}</div><div><b>${B.name}</b><small>${B.role} · se puede sumar después</small></div></div>`;
+  }).join('');
+  document.getElementById('cAgent').textContent = A.name;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------- contacto y envío del lead ---------- */
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const cbtns = document.getElementById('cbtns');
+const leadForm = document.getElementById('leadForm');
+const doneBox = document.getElementById('done');
+const nothanks = document.getElementById('nothanks');
+const waErr = document.getElementById('waErr');
+
+yesBtn.addEventListener('click', () => {
+  cbtns.style.display = 'none';
+  leadForm.hidden = false;
+  document.getElementById('wa').focus();
+});
+noBtn.addEventListener('click', () => {
+  cbtns.style.display = 'none';
+  nothanks.style.display = 'block';
+  // se registra el resultado sin datos de contacto (para medir interés)
+  const lead = buildLead(false, '', '');
+  sendLead(lead);
+});
+
+function cleanPhone(v){ return (v || '').replace(/\D/g, ''); }
+
+function buildLead(contact, nombre, whatsapp){
+  const out = {
+    id: 'L-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
+    fecha: new Date().toISOString(),
+    agente: AGENTS[winner].name,
+    agente_rol: AGENTS[winner].role,
+    contacto: contact,
+    nombre: nombre || '',
+    whatsapp: whatsapp || '',
+    dolor: QS[9].opts[answers[9]][0],
+    cambio_deseado: QS[14].opts[answers[14]][0],
+    respuestas: QS.map((item, i) => ({ p: item.q, r: item.opts[answers[i]][0] })),
+    origen: location.href
+  };
+  return out;
+}
+
+function leadMessage(lead){
+  const lines = [
+    'Hola Serenlia, quiero que me contacten para un diagnóstico a medida.',
+    '',
+    'Agente sugerido: ' + lead.agente + ' (' + lead.agente_rol + ')',
+    'Nombre: ' + (lead.nombre || '—'),
+    'WhatsApp: ' + (lead.whatsapp || '—'),
+    'Lo que más le duele: ' + lead.dolor,
+    'Cambio que pediría primero: ' + lead.cambio_deseado,
+    '',
+    'Respuestas:'
+  ];
+  lead.respuestas.forEach((r, i) => lines.push((i + 1) + '. ' + r.p + ' → ' + r.r));
+  return lines.join('\n');
+}
+
+function whatsappUrl(text){
+  const enc = encodeURIComponent(text);
+  return SERENLIA_WHATSAPP
+    ? 'https://wa.me/' + SERENLIA_WHATSAPP + '?text=' + enc
+    : 'https://api.whatsapp.com/send?text=' + enc;
+}
+
+async function sendLead(lead){
+  let saved = false;
+  if (LEAD_ENDPOINT) {
+    try {
+      const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) });
+      saved = r.ok;
+    } catch (e) { saved = false; }
+  }
+  try {
+    const arr = JSON.parse(localStorage.getItem('serenlia_leads') || '[]');
+    arr.push(lead);
+    localStorage.setItem('serenlia_leads', JSON.stringify(arr));
+  } catch (e) {}
+  return saved;
+}
+
+leadForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const nombre = document.getElementById('nm').value.trim();
+  const waRaw = document.getElementById('wa').value.trim();
+  const waDigits = cleanPhone(waRaw);
+  if (waDigits.length < 8) {
+    waErr.textContent = 'Escribí tu número de WhatsApp completo (8 dígitos).';
+    document.getElementById('wa').focus();
+    return;
+  }
+  waErr.textContent = '';
+  const sendBtn = document.getElementById('sendBtn');
+  sendBtn.disabled = true;
+  sendBtn.textContent = 'Enviando…';
+
+  const lead = buildLead(true, nombre, '+' + (waDigits.length === 8 ? '503' : '') + waDigits);
+  const text = leadMessage(lead);
+  // abrir WhatsApp en el mismo gesto del clic (evita bloqueo de ventanas)
+  const waUrl = whatsappUrl(text);
+  const saved = await sendLead(lead);
+
+  leadForm.hidden = true;
+  doneBox.style.display = 'block';
+  const A = AGENTS[winner];
+  document.getElementById('doneTitle').textContent = '¡Listo' + (nombre ? ', ' + nombre : '') + '!';
+  document.getElementById('doneText').textContent = saved
+    ? 'Recibimos tus respuestas. Te escribo por WhatsApp al ' + lead.whatsapp + ' para coordinar tu diagnóstico y ver cómo se aplica ' + A.name + ' en tu restaurante.'
+    : 'Tocá “Abrir WhatsApp con mis respuestas” y dale enviar: así me llega tu número y te escribo yo para coordinar tu diagnóstico y ver cómo se aplica ' + A.name + ' en tu restaurante.';
+  const doneWa = document.getElementById('doneWa');
+  doneWa.href = waUrl;
+  if (saved) doneWa.style.display = 'none';
+});
+
+document.getElementById('again').addEventListener('click', (e) => {
+  e.preventDefault();
+  location.reload();
+});
+
+paint(false);
 </script>
 </body>
 </html>

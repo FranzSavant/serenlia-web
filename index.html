@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Serenlia · Plan de compras e inventario de 30 días, gratis para tu restaurante</title>
-<meta name="description" content="Te armamos gratis un plan de compras e inventario de 30 días para tu restaurante: días de cobertura, faltante antes del próximo pedido, merma y qué pedir primero. 17 preguntas rápidas, te llega por WhatsApp en 24–48 horas.">
+<meta name="description" content="Te armamos gratis un plan de compras e inventario de 30 días para tu restaurante: días de cobertura, faltante antes del próximo pedido, merma y qué pedir primero. 15 preguntas rápidas, una por tarjeta; te llega por WhatsApp en 24–48 horas y te decimos cuál de nuestros tres agentes te conviene.">
 <meta property="og:title" content="Tu plan de compras e inventario de 30 días, gratis">
-<meta property="og:description" content="Para restaurantes. 17 preguntas rápidas, sin facturación. Te llega por WhatsApp en 24–48 horas.">
+<meta property="og:description" content="Para restaurantes. 15 preguntas rápidas, una por tarjeta, sin facturación. Te llega por WhatsApp en 24–48 horas y te decimos cuál de nuestros tres agentes te conviene.">
 <meta property="og:type" content="website">
 <style>
   :root{
@@ -111,6 +111,13 @@
   .faq summary:after{content:"+";font-family:var(--mono);font-size:22px;font-weight:400;color:var(--green)}
   .faq details[open] summary:after{content:"–"}
   .faq details p{margin:10px 0 0;color:var(--muted);font-size:15.5px}
+  .agents3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .ag{border:1.5px solid var(--ink);background:var(--card);padding:22px 22px 24px}
+  .agm{width:104px;height:104px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:14px}
+  .agm svg{width:86%;height:86%}
+  .ag h3{font-family:var(--serif);font-size:30px;line-height:1;margin:0}
+  .agr{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin:5px 0 10px}
+  .ag p{font-size:15px;color:var(--muted);margin:0}
   /* final cta */
   .final{background:var(--ink);color:var(--paper);padding:70px 0}
   .final .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
@@ -128,6 +135,7 @@
     .phone{width:min(300px,82vw)}
     .cols2,.faq,.final .wrap{grid-template-columns:1fr}
     .pains{grid-template-columns:1fr}
+    .agents3{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr}
     .step{border-left:0;border-top:1px solid var(--line);padding:20px 0}
     .step:first-child{border-top:0;padding-top:22px}
@@ -170,7 +178,7 @@
         <a class="btn ghost" href="#que-recibis">Ver un ejemplo</a>
       </div>
       <div class="trust">
-        <span><b>17</b> preguntas rápidas</span>
+        <span><b>15</b> preguntas rápidas</span>
         <span><b>4–5</b> minutos</span>
         <span>te llega por <b>WhatsApp</b> en <b>24–48 h</b></span>
       </div>
@@ -185,7 +193,7 @@
 
   <div class="wrap">
     <div class="strip">
-      <div><b>14 de 17</b>preguntas para elegir una opción</div>
+      <div><b>15</b>preguntas, una por tarjeta</div>
       <div><b>$0</b>el plan es gratis</div>
       <div><b>0</b>facturación ni ventas exactas</div>
       <div><b>24–48 h</b>te lo mando por WhatsApp</div>
@@ -269,7 +277,7 @@
       <div class="step">
         <div class="n">01</div>
         <h3>Respondé la aplicación</h3>
-        <p>17 preguntas rápidas: <b>14 son para elegir una opción</b> y 3 son cortas. 4–5 minutos. Nada de facturación ni ventas exactas.</p>
+        <p><b>15 preguntas rápidas</b>, todas para elegir una opción. 3–4 minutos. Nada de facturación ni ventas exactas.</p>
       </div>
       <div class="step">
         <div class="n">02</div>
@@ -279,12 +287,26 @@
       <div class="step">
         <div class="n">03</div>
         <h3>Te llega por WhatsApp</h3>
-        <p>En <b>24–48 horas</b>, listo para usar esta semana. Si te sirve, después conversamos; si no, te quedás con tu plan igual.</p>
+        <p>En <b>24–48 horas</b>, listo para usar esta semana. Y al terminar te decimos <b>cuál de los tres agentes</b> te conviene tener hoy. Si te sirve, después conversamos; si no, te quedás con tu plan igual.</p>
       </div>
     </div>
     <div class="btnrow">
       <a class="btn lime" href="formulario.html">Empezar mi plan gratis →</a>
     </div>
+  </section>
+
+  <section class="sec wrap" id="agentes">
+    <div class="sec-head">
+      <p class="kicker" style="margin-bottom:10px">Al terminar</p>
+      <h2>Te decimos cuál de los tres agentes te conviene <em>tener hoy</em>.</h2>
+      <p>Con tus 15 respuestas elegimos al que ataca primero lo que más te duele. Cada uno tiene nombre, cara y un trabajo claro. Los otros dos se pueden sumar después.</p>
+    </div>
+    <div class="agents3">
+      <div class="ag"><div class="agm"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M40 62 L54 20 L82 46 Z" fill="#1f5f4b"/><path d="M160 62 L146 20 L118 46 Z" fill="#1f5f4b"/><circle cx="100" cy="110" r="76" fill="#1f5f4b"/><circle cx="74" cy="102" r="29" fill="#f3efe4"/><circle cx="126" cy="102" r="29" fill="#f3efe4"/><circle cx="74" cy="102" r="12" fill="#12201b"/><circle cx="126" cy="102" r="12" fill="#12201b"/><circle cx="78" cy="97" r="4" fill="#fff"/><circle cx="130" cy="97" r="4" fill="#fff"/><circle cx="74" cy="102" r="33" fill="none" stroke="#c9ff5e" stroke-width="5"/><circle cx="126" cy="102" r="33" fill="none" stroke="#c9ff5e" stroke-width="5"/><path d="M88 97 Q100 86 112 97" stroke="#c9ff5e" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M100 116 L88 138 L112 138 Z" fill="#f2c94c"/></svg></div><h3>Vera</h3><div class="agr">Inventario</div><p>La que sabe cuánto tenés y cuánto te dura. Vigila la bodega, la merma y lo que se va a echar a perder.</p></div>
+      <div class="ag"><div class="agm"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M38 76 L46 22 L86 52 Z" fill="#c96a22"/><path d="M162 76 L154 22 L114 52 Z" fill="#c96a22"/><path d="M44 84 Q64 34 100 34 Q136 34 156 84 Q172 128 144 164 Q122 188 100 188 Q78 188 56 164 Q28 128 44 84 Z" fill="#e07b2b"/><path d="M62 122 Q100 148 138 122 Q130 168 100 186 Q70 168 62 122 Z" fill="#fbf9f2"/><circle cx="77" cy="104" r="10" fill="#12201b"/><circle cx="123" cy="104" r="10" fill="#12201b"/><circle cx="80" cy="100" r="3.5" fill="#fff"/><circle cx="126" cy="100" r="3.5" fill="#fff"/><ellipse cx="100" cy="143" rx="11" ry="8" fill="#12201b"/><path d="M90 160 Q100 168 110 160" stroke="#12201b" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg></div><h3>Tino</h3><div class="agr">Compras</div><p>El que te dice qué pedir, cuánto y antes de que falte. Deja el pedido listo para que tu encargado lo apruebe.</p></div>
+      <div class="ag"><div class="agm"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M28 150 Q22 186 46 186 Q62 186 64 160 Q72 190 96 190 Q112 190 112 164 Q120 190 144 188 Q164 186 162 162 Q178 180 176 150 Z" fill="#d94f45"/><ellipse cx="100" cy="116" rx="78" ry="66" fill="#e0574f"/><path d="M62 66 Q56 34 82 40 Q92 16 112 34 Q136 20 134 50 Q152 56 144 72 Z" fill="#f3efe4" stroke="#12201b" stroke-width="4" stroke-linejoin="round"/><rect x="62" y="64" width="82" height="16" rx="7" fill="#f3efe4" stroke="#12201b" stroke-width="4"/><circle cx="72" cy="120" r="20" fill="#fff"/><circle cx="128" cy="120" r="20" fill="#fff"/><circle cx="74" cy="122" r="9" fill="#12201b"/><circle cx="130" cy="122" r="9" fill="#12201b"/><circle cx="77" cy="119" r="3" fill="#fff"/><circle cx="133" cy="119" r="3" fill="#fff"/><path d="M88 150 Q100 160 112 150" stroke="#12201b" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="54" cy="142" r="8" fill="#ffb3a8" opacity=".85"/><circle cx="146" cy="142" r="8" fill="#ffb3a8" opacity=".85"/></svg></div><h3>Rita</h3><div class="agr">Producción</div><p>La que organiza cuánto preparar cada día según lo que vendés y lo que hay en bodega.</p></div>
+    </div>
+    <div class="btnrow"><a class="btn lime" href="formulario.html">Ver cuál me toca →</a></div>
   </section>
 
   <section class="sec wrap" id="preguntas">
@@ -299,7 +321,7 @@
       </details>
       <details>
         <summary>¿Qué me van a preguntar?</summary>
-        <p>Cómo compra hoy tu restaurante, cómo lleva el inventario, cuánto tarda tu proveedor, qué te duele más y qué decisión querrías tomar con un número. Casi todo para elegir una opción.</p>
+        <p>Cómo compra hoy tu restaurante, cómo lleva el inventario, cuánto tarda tu proveedor, qué te duele más y qué decisión querrías tomar con un número. Una por tarjeta, todas para elegir una opción.</p>
       </details>
       <details>
         <summary>¿Tengo que dar mis ventas o mi facturación?</summary>
@@ -324,7 +346,7 @@
     <div class="wrap">
       <div>
         <h2>Tu plan de compras e inventario de 30 días, <em>gratis</em>.</h2>
-        <p>17 preguntas rápidas. Te lo mando por WhatsApp en 24–48 horas.</p>
+        <p>15 preguntas rápidas. Te lo mando por WhatsApp en 24–48 horas y te digo cuál de los tres agentes te conviene.</p>
       </div>
       <div>
         <div class="btnrow">
