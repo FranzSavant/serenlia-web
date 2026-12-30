@@ -14,6 +14,7 @@
     --mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
   a{color:var(--green);text-underline-offset:3px}
@@ -96,17 +97,20 @@
   .btn.ghost:hover{border-color:var(--paper)}
   .btn.wa{background:var(--wa);color:#062018;border-color:var(--wa);font-weight:700}
   .btn[disabled]{opacity:.6;cursor:default;transform:none}
-  #leadForm{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
-  #leadForm label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#b8ccc1;display:block}
-  #leadForm input{display:block;width:100%;margin-top:7px;padding:14px 15px;font-family:var(--sans);font-size:19px;color:var(--ink);background:var(--paper);border:1.5px solid var(--paper);border-radius:0}
+  #leadForm, #selfForm{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  #leadForm label, #selfForm label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#b8ccc1;display:block}
+  #leadForm input, #selfForm input{display:block;width:100%;margin-top:7px;padding:14px 15px;font-family:var(--sans);font-size:19px;color:var(--ink);background:var(--paper);border:1.5px solid var(--paper);border-radius:0}
   #leadForm input:focus{outline:3px solid var(--lime);outline-offset:1px}
-  #leadForm .full{grid-column:1/-1}
-  #leadForm .small{font-size:13px;color:#b8ccc1;margin:0}
+  #leadForm .full, #selfForm .full{grid-column:1/-1}
+  #leadForm .small, #selfForm .small{font-size:13px;color:#b8ccc1;margin:0}
   .err{grid-column:1/-1;color:#ffb3a8;font-size:14px;margin:0;min-height:0}
-  #done{display:none}
+  #done, #done2{display:none}
   #done .big{font-family:var(--serif);font-size:30px;line-height:1.15;color:#fff;margin:0 0 8px;font-weight:600}
   #done p{color:#b8ccc1;margin:0 0 14px}
-  #nothanks{display:none;font-size:15.5px;color:#b8ccc1;margin-top:4px}
+  #selfPanel{display:none}
+  .selflead{font-size:16px;color:#e7f0ea;margin:0 0 14px;line-height:1.5}
+  .selflead b{color:#fff}
+  #selfPanel .cbtns{margin-bottom:4px}
   .resultlink{margin-top:26px;font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--muted)}
   @media (max-width:640px){
     .bar{padding:13px 18px}
@@ -119,7 +123,7 @@
     .does ul{grid-template-columns:1fr}
     .othersrow{grid-template-columns:1fr}
     .contact{padding:24px 20px 26px;box-shadow:6px 7px 0 var(--green)}
-    #leadForm{grid-template-columns:1fr}
+    #leadForm, #selfForm{grid-template-columns:1fr}
     .cbtns .btn{width:100%}
   }
 </style>
@@ -179,7 +183,7 @@
       <p>¿Ahora, mañana o más adelante? Poné tu WhatsApp y te escribo para coordinar. Sin costo y sin compromiso.</p>
       <div class="cbtns" id="cbtns">
         <button class="btn lime" id="yesBtn" type="button">Sí, quiero instalar a <span id="yAgent">mi agente</span></button>
-        <button class="btn ghost" id="noBtn" type="button">Todavía no</button>
+        <button class="btn ghost" id="noBtn" type="button">No, gracias: lo instalo yo</button>
       </div>
       <form id="leadForm" hidden novalidate>
         <div class="full">
@@ -203,7 +207,27 @@
         <p id="doneText"></p>
         <a class="btn lime" id="doneWa" href="#" target="_blank" rel="noopener">Abrir WhatsApp con mis respuestas →</a>
       </div>
-      <div id="nothanks">Está bien. Tu agente sugerido queda acá arriba; si cambiás de idea, volvé cuando quieras.</div>
+      <div id="selfPanel">
+        <p class="selflead">Está bien: <b>lo instalás vos mismo</b>. Te dejamos el kit en GitHub con los archivos de <b id="selfAgent">tu agente</b>, las herramientas para calcular y los pasos en orden para conectar tu propia API (DeepSeek u otra).</p>
+        <div class="cbtns">
+          <a class="btn lime" href="https://github.com/FranzSavant/serenlia-agentes" target="_blank" rel="noopener">Abrir el kit en GitHub →</a>
+        </div>
+        <p class="selflead" style="margin-top:20px">Si querés, dejá tu WhatsApp igual: te mandamos tu plan de 30 días y <b>no te contactamos para venderte nada</b>.</p>
+        <form id="selfForm" novalidate>
+          <label>Tu WhatsApp (para tu plan)<span><input id="wa2" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej.: 7123 4567" maxlength="20"></span></label>
+          <label>Tu nombre (opcional)<span><input id="nm2" type="text" autocomplete="given-name" placeholder="Ej.: Marta"></span></label>
+          <p class="err" id="waErr2" role="alert"></p>
+          <div class="full">
+            <button class="btn wa" id="sendBtn2" type="submit">Quiero mi plan gratis →</button>
+          </div>
+          <p class="small full">Solo para mandarte tu plan. No te llamamos ni insistimos.</p>
+        </form>
+        <div id="done2" aria-live="polite">
+          <p class="big" id="doneTitle2">¡Listo!</p>
+          <p id="doneText2"></p>
+          <a class="btn lime" id="doneWa2" href="#" target="_blank" rel="noopener">Abrir WhatsApp con mis respuestas →</a>
+        </div>
+      </div>
     </div>
 
     <p class="resultlink"><a href="#" id="again">← Volver a contestar</a></p>
@@ -480,6 +504,7 @@ function finish(){
   }).join('');
   document.getElementById('hAgent').textContent = A.name;
   document.getElementById('yAgent').textContent = A.name;
+  document.getElementById('selfAgent').textContent = A.name;
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -489,7 +514,7 @@ const noBtn = document.getElementById('noBtn');
 const cbtns = document.getElementById('cbtns');
 const leadForm = document.getElementById('leadForm');
 const doneBox = document.getElementById('done');
-const nothanks = document.getElementById('nothanks');
+const selfPanel = document.getElementById('selfPanel');
 const waErr = document.getElementById('waErr');
 
 let whenChoice = '';
@@ -507,45 +532,60 @@ yesBtn.addEventListener('click', () => {
 });
 noBtn.addEventListener('click', () => {
   cbtns.style.display = 'none';
-  nothanks.style.display = 'block';
-  // se registra el resultado sin datos de contacto (para medir interés)
-  const lead = buildLead(false, '', '');
+  selfPanel.style.display = 'block';
+  // se registra el resultado sin datos de contacto (para medir interés por el kit)
+  const lead = buildLead({ contact: false, quiere_contacto: false, instala_solo: true });
   sendLead(lead);
 });
 
 function cleanPhone(v){ return (v || '').replace(/\D/g, ''); }
 
-function buildLead(contact, nombre, whatsapp){
-  const out = {
+function buildLead(o){
+  o = o || {};
+  const contact = !!o.contact;
+  return {
     id: 'L-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
     fecha: new Date().toISOString(),
     agente: AGENTS[winner].name,
     agente_rol: AGENTS[winner].role,
     contacto: contact,
-    cuando: contact ? (whenChoice || 'Sin preferencia') : '',
-    nombre: nombre || '',
-    whatsapp: whatsapp || '',
+    quiere_contacto: !!o.quiere_contacto,
+    instala_solo: !!o.instala_solo,
+    cuando: (o.quiere_contacto && contact) ? (o.cuando || 'Sin preferencia') : '',
+    nombre: o.nombre || '',
+    whatsapp: o.whatsapp || '',
     dolor: QS[9].opts[answers[9]][0],
     cambio_deseado: QS[14].opts[answers[14]][0],
     respuestas: QS.map((item, i) => ({ p: item.q, r: item.opts[answers[i]][0] })),
     origen: location.href
   };
-  return out;
 }
 
 function leadMessage(lead){
-  const lines = [
-    'Hola Serenlia, quiero que me ayuden a instalar a ' + lead.agente + ' en mi restaurante.',
-    '',
-    'Agente sugerido: ' + lead.agente + ' (' + lead.agente_rol + ')',
-    'Cuándo: ' + (lead.cuando || '—'),
-    'Nombre: ' + (lead.nombre || '—'),
-    'WhatsApp: ' + (lead.whatsapp || '—'),
-    'Lo que más le duele: ' + lead.dolor,
-    'Cambio que pediría primero: ' + lead.cambio_deseado,
-    '',
-    'Respuestas:'
-  ];
+  const lines = lead.instala_solo
+    ? [
+        'Hola Serenlia, quiero mi plan gratis de 30 días (me toca ' + lead.agente + '). Lo voy a instalar yo con el kit; no me contacten para vender.',
+        '',
+        'Agente sugerido: ' + lead.agente + ' (' + lead.agente_rol + ')',
+        'Nombre: ' + (lead.nombre || '—'),
+        'WhatsApp: ' + (lead.whatsapp || '—'),
+        'Lo que más le duele: ' + lead.dolor,
+        'Cambio que pediría primero: ' + lead.cambio_deseado,
+        '',
+        'Respuestas:'
+      ]
+    : [
+        'Hola Serenlia, quiero que me ayuden a instalar a ' + lead.agente + ' en mi restaurante.',
+        '',
+        'Agente sugerido: ' + lead.agente + ' (' + lead.agente_rol + ')',
+        'Cuándo: ' + (lead.cuando || '—'),
+        'Nombre: ' + (lead.nombre || '—'),
+        'WhatsApp: ' + (lead.whatsapp || '—'),
+        'Lo que más le duele: ' + lead.dolor,
+        'Cambio que pediría primero: ' + lead.cambio_deseado,
+        '',
+        'Respuestas:'
+      ];
   lead.respuestas.forEach((r, i) => lines.push((i + 1) + '. ' + r.p + ' → ' + r.r));
   return lines.join('\n');
 }
@@ -588,9 +628,8 @@ leadForm.addEventListener('submit', async (e) => {
   sendBtn.disabled = true;
   sendBtn.textContent = 'Enviando…';
 
-  const lead = buildLead(true, nombre, '+' + (waDigits.length === 8 ? '503' : '') + waDigits);
+  const lead = buildLead({ contact: true, quiere_contacto: true, instala_solo: false, cuando: whenChoice || 'Sin preferencia', nombre: nombre, whatsapp: '+' + (waDigits.length === 8 ? '503' : '') + waDigits });
   const text = leadMessage(lead);
-  // abrir WhatsApp en el mismo gesto del clic (evita bloqueo de ventanas)
   const waUrl = whatsappUrl(text);
   const saved = await sendLead(lead);
 
@@ -604,6 +643,39 @@ leadForm.addEventListener('submit', async (e) => {
   const doneWa = document.getElementById('doneWa');
   doneWa.href = waUrl;
   if (saved) doneWa.style.display = 'none';
+});
+
+// ---------- lo instalo yo: pide WhatsApp solo para mandarle el plan ----------
+const selfForm = document.getElementById('selfForm');
+selfForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const nombre = document.getElementById('nm2').value.trim();
+  const waRaw = document.getElementById('wa2').value.trim();
+  const waDigits = cleanPhone(waRaw);
+  const waErr2 = document.getElementById('waErr2');
+  if (waDigits.length < 8) {
+    waErr2.textContent = 'Escribí tu número de WhatsApp completo (8 dígitos).';
+    document.getElementById('wa2').focus();
+    return;
+  }
+  waErr2.textContent = '';
+  const sendBtn2 = document.getElementById('sendBtn2');
+  sendBtn2.disabled = true;
+  sendBtn2.textContent = 'Enviando…';
+  const lead = buildLead({ contact: true, quiere_contacto: false, instala_solo: true, nombre: nombre, whatsapp: '+' + (waDigits.length === 8 ? '503' : '') + waDigits });
+  const waUrl = whatsappUrl(leadMessage(lead));
+  const saved = await sendLead(lead);
+  selfForm.hidden = true;
+  const done2 = document.getElementById('done2');
+  done2.style.display = 'block';
+  const A = AGENTS[winner];
+  document.getElementById('doneTitle2').textContent = '¡Listo' + (nombre ? ', ' + nombre : '') + '!';
+  document.getElementById('doneText2').textContent = saved
+    ? 'Recibimos tus respuestas. Te mandamos tu plan de 30 días por WhatsApp al ' + lead.whatsapp + '. El kit para instalar a ' + A.name + ' vos mismo ya está arriba en el botón de GitHub.'
+    : 'Tocá “Abrir WhatsApp con mis respuestas” y dale enviar: así nos llega tu número y te mandamos tu plan de 30 días. El kit para instalar a ' + A.name + ' vos mismo está arriba, en el botón de GitHub.';
+  const doneWa2 = document.getElementById('doneWa2');
+  doneWa2.href = waUrl;
+  if (saved) doneWa2.style.display = 'none';
 });
 
 document.getElementById('again').addEventListener('click', (e) => {
