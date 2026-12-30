@@ -83,7 +83,13 @@
   .mini .mm svg{width:88%;height:88%}
   .mini b{display:block;font-family:var(--serif);font-size:19px;line-height:1.1}
   .mini small{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-  .teamnote{font-size:14.5px;color:var(--muted);margin:0 0 30px}
+  .teamnote{font-size:14.5px;color:var(--muted);margin:0 0 18px}
+  .proof{border:1.5px solid var(--ink);background:var(--card);padding:16px 18px;margin:0 0 26px}
+  .proof .pk{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+  .proof p{font-size:15px;margin:0 0 10px}
+  .proof .prow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .proof .prow b{color:var(--ink)}
+  .proof .prow .ok{color:var(--green);font-weight:700}
 
   .contact{background:var(--ink);color:var(--paper);padding:32px 34px 34px;box-shadow:9px 10px 0 var(--green)}
   .contact h3{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.8vw,36px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px}
@@ -137,9 +143,9 @@
 
 <main class="app" id="app">
   <div class="leadin">
-    <div class="lk">Para restaurantes</div>
+    <div class="lk">Para restaurantes · inteligencia predictiva sin data scientist</div>
     <h1>¿Cuál de los tres agentes te conviene <em>tener hoy</em>?</h1>
-    <p>Respondé 15 preguntas rápidas, una por tarjeta (3–4 minutos). Al terminar te decimos qué agente te toca —<b>Vera</b>, <b>Tino</b> o <b>Rita</b>— y te mandamos tu plan de compras e inventario de 30 días por WhatsApp, gratis.</p>
+    <p>Respondé 15 preguntas rápidas, una por tarjeta (3–4 minutos). Al terminar te decimos qué agente te toca —<b>Vera</b>, <b>Tino</b> o <b>Rita</b>— y te mandamos tu plan de compras e inventario de 30 días por WhatsApp, gratis. Cada agente usa un modelo que aprende de tus números: no solo te conversa, te dice <b>qué tan probable es que falte o sobre</b> y qué conviene hacer.</p>
   </div>
   <div class="progresswrap" id="progresswrap">
     <div class="ptop"><span><b id="pnum">1</b> de 15</span><span class="ptime" id="ptime">3–4 minutos · una pregunta por tarjeta</span></div>
@@ -177,6 +183,12 @@
       <div class="othersrow" id="rOthers"></div>
     </div>
     <p class="teamnote">Trabaja junto a tu gente: el agente calcula y prepara; tu encargado decide y aprueba. No reemplaza a nadie.</p>
+
+    <div class="proof">
+      <div class="pk">¿Cómo vas a saber si funciona?</div>
+      <p>Tu agente te dice <b>qué va a pasar</b> (cuánto se va a vender, cuánto va a faltar) con un rango, y lo anota <b>antes</b>. Cuando pasa la semana, comparamos con lo que pasó de verdad: ves la tabla de qué dijo, qué dijiste vos y qué pasó. Si no achunta, lo ves con tus ojos.</p>
+      <div class="prow"><span>Ejemplo</span><b>Ribeyes de la semana</b><span>·</span><span>Modelo</span><b>53 (49–57)</b><span>·</span><span>Vos</span><b>50</b><span>·</span><span>Real</span><b>49</b><span class="ok">✓ Acertó dentro del rango</span></div>
+    </div>
 
     <div class="contact" id="contact">
       <h3>¿Querés que te ayudemos a instalar a <span id="hAgent">tu agente</span>?</h3>
